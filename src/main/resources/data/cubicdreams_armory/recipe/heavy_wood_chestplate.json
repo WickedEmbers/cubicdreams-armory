@@ -8,11 +8,11 @@
   ],
   "key": {
     "X": {
-      "tag": "minecraft:planks"
+      "tag": "minecraft:logs"
     }
   },
   "result": {
-    "id": "cubicdreams_armory:wooden_chestplate",
+    "id": "cubicdreams_armory:heavy_wood_chestplate",
     "count": 1
   }
 }

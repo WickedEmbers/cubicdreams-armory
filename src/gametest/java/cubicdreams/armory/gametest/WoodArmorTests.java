@@ -30,37 +30,37 @@ public final class WoodArmorTests {
         return sum;
     }
 
-    /** A1: full sets: Wooden 4 armour, Reinforced Wooden 6 (leather 7). */
+    /** A1: full sets: Light Wood 4 armour, Heavy Wood 6 (leather 7). */
     @GameTest(template = EMPTY)
     public static void fullSetArmor(GameTestHelper h) {
-        double w = armor(ModItems.WOODEN_HELMET.get(), ModItems.WOODEN_CHESTPLATE.get(), ModItems.WOODEN_LEGGINGS.get(), ModItems.WOODEN_BOOTS.get());
-        double r = armor(ModItems.REINFORCED_WOODEN_HELMET.get(), ModItems.REINFORCED_WOODEN_CHESTPLATE.get(), ModItems.REINFORCED_WOODEN_LEGGINGS.get(),
-                ModItems.REINFORCED_WOODEN_BOOTS.get());
-        check(h, w == 4.0, "wooden 4, was " + w);
-        check(h, r == 6.0, "reinforced 6, was " + r);
+        double w = armor(ModItems.LIGHT_WOOD_HELMET.get(), ModItems.LIGHT_WOOD_CHESTPLATE.get(), ModItems.LIGHT_WOOD_LEGGINGS.get(), ModItems.LIGHT_WOOD_BOOTS.get());
+        double r = armor(ModItems.HEAVY_WOOD_HELMET.get(), ModItems.HEAVY_WOOD_CHESTPLATE.get(), ModItems.HEAVY_WOOD_LEGGINGS.get(),
+                ModItems.HEAVY_WOOD_BOOTS.get());
+        check(h, w == 4.0, "light 4, was " + w);
+        check(h, r == 6.0, "heavy 6, was " + r);
         h.succeed();
     }
 
     private static int max(net.neoforged.neoforge.registries.DeferredItem<?> i) { return new ItemStack(i.get()).getMaxDamage(); }
 
-    /** A2: durability: Wooden 33/48/45/39, shield 60; Reinforced 44/64/60/52, shield 120 (leather 55/80/75/65). */
+    /** A2: durability: Light 33/48/45/39, shield 30; Heavy 44/64/60/52, shield 60 (leather 55/80/75/65). */
     @GameTest(template = EMPTY)
     public static void durability(GameTestHelper h) {
-        check(h, max(ModItems.WOODEN_HELMET) == 33 && max(ModItems.WOODEN_CHESTPLATE) == 48 && max(ModItems.WOODEN_LEGGINGS) == 45
-                && max(ModItems.WOODEN_BOOTS) == 39, "wooden durability");
-        check(h, max(ModItems.REINFORCED_WOODEN_HELMET) == 44 && max(ModItems.REINFORCED_WOODEN_CHESTPLATE) == 64
-                && max(ModItems.REINFORCED_WOODEN_LEGGINGS) == 60 && max(ModItems.REINFORCED_WOODEN_BOOTS) == 52, "reinforced durability");
-        check(h, max(ModItems.WOODEN_SHIELD) == 60 && max(ModItems.REINFORCED_WOODEN_SHIELD) == 120, "shield durability");
+        check(h, max(ModItems.LIGHT_WOOD_HELMET) == 33 && max(ModItems.LIGHT_WOOD_CHESTPLATE) == 48 && max(ModItems.LIGHT_WOOD_LEGGINGS) == 45
+                && max(ModItems.LIGHT_WOOD_BOOTS) == 39, "light durability");
+        check(h, max(ModItems.HEAVY_WOOD_HELMET) == 44 && max(ModItems.HEAVY_WOOD_CHESTPLATE) == 64
+                && max(ModItems.HEAVY_WOOD_LEGGINGS) == 60 && max(ModItems.HEAVY_WOOD_BOOTS) == 52, "heavy durability");
+        check(h, max(ModItems.LIGHT_WOOD_SHIELD) == 30 && max(ModItems.HEAVY_WOOD_SHIELD) == 60, "shield durability");
         h.succeed();
     }
 
     /** A3: the shield can block; armour and shield are repaired with planks. */
     @GameTest(template = EMPTY)
     public static void shieldAndRepair(GameTestHelper h) {
-        ItemStack shield = new ItemStack(ModItems.WOODEN_SHIELD.get());
+        ItemStack shield = new ItemStack(ModItems.LIGHT_WOOD_SHIELD.get());
         check(h, shield.canPerformAction(ItemAbilities.SHIELD_BLOCK), "shield blocks");
         check(h, shield.getItem().isValidRepairItem(shield, new ItemStack(Items.SPRUCE_PLANKS)), "shield repaired with planks");
-        ItemStack chest = new ItemStack(ModItems.WOODEN_CHESTPLATE.get());
+        ItemStack chest = new ItemStack(ModItems.LIGHT_WOOD_CHESTPLATE.get());
         check(h, chest.getItem().isValidRepairItem(chest, new ItemStack(Items.OAK_PLANKS)), "armour repaired with planks");
         check(h, !chest.getItem().isValidRepairItem(chest, new ItemStack(Items.LEATHER)), "not with leather");
         h.succeed();
@@ -70,8 +70,8 @@ public final class WoodArmorTests {
     @GameTest(template = EMPTY)
     public static void enchantable(GameTestHelper h) {
         var reg = h.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT);
-        ItemStack chest = new ItemStack(ModItems.WOODEN_CHESTPLATE.get()), boots = new ItemStack(ModItems.WOODEN_BOOTS.get()),
-                shield = new ItemStack(ModItems.WOODEN_SHIELD.get());
+        ItemStack chest = new ItemStack(ModItems.LIGHT_WOOD_CHESTPLATE.get()), boots = new ItemStack(ModItems.LIGHT_WOOD_BOOTS.get()),
+                shield = new ItemStack(ModItems.LIGHT_WOOD_SHIELD.get());
         check(h, reg.getHolderOrThrow(Enchantments.PROTECTION).value().canEnchant(chest), "protection");
         check(h, reg.getHolderOrThrow(Enchantments.MENDING).value().canEnchant(chest), "mending on armour");
         check(h, reg.getHolderOrThrow(Enchantments.FEATHER_FALLING).value().canEnchant(boots), "feather falling");
@@ -93,13 +93,13 @@ public final class WoodArmorTests {
     /** A6: slot tags for other mods (and enchanting). */
     @GameTest(template = EMPTY)
     public static void tags(GameTestHelper h) {
-        check(h, new ItemStack(ModItems.WOODEN_HELMET.get()).is(ItemTags.HEAD_ARMOR), "head_armor");
-        check(h, new ItemStack(ModItems.WOODEN_BOOTS.get()).is(ItemTags.FOOT_ARMOR), "foot_armor");
+        check(h, new ItemStack(ModItems.LIGHT_WOOD_HELMET.get()).is(ItemTags.HEAD_ARMOR), "head_armor");
+        check(h, new ItemStack(ModItems.LIGHT_WOOD_BOOTS.get()).is(ItemTags.FOOT_ARMOR), "foot_armor");
         for (var sh : ModItems.SHIELDS) {
             check(h, new ItemStack(sh.get()).is(net.neoforged.neoforge.common.Tags.Items.TOOLS_SHIELD), "c:tools/shield");
             check(h, new ItemStack(sh.get()).canPerformAction(ItemAbilities.SHIELD_BLOCK), "blocks");
         }
-        check(h, new ItemStack(ModItems.REINFORCED_WOODEN_LEGGINGS.get()).is(ItemTags.LEG_ARMOR), "leg_armor");
+        check(h, new ItemStack(ModItems.HEAVY_WOOD_LEGGINGS.get()).is(ItemTags.LEG_ARMOR), "leg_armor");
         h.succeed();
     }
 }

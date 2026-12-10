@@ -3,8 +3,7 @@
   "category": "equipment",
   "pattern": [
     "X X",
-    "XXX",
-    "XXX"
+    "X X"
   ],
   "key": {
     "X": {
@@ -12,7 +11,7 @@
     }
   },
   "result": {
-    "id": "cubicdreams_armory:reinforced_wooden_chestplate",
+    "id": "cubicdreams_armory:heavy_wood_boots",
     "count": 1
   }
 }

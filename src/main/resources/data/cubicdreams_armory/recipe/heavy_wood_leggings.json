@@ -2,16 +2,17 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "pattern": [
+    "XXX",
     "X X",
     "X X"
   ],
   "key": {
     "X": {
-      "tag": "minecraft:planks"
+      "tag": "minecraft:logs"
     }
   },
   "result": {
-    "id": "cubicdreams_armory:wooden_boots",
+    "id": "cubicdreams_armory:heavy_wood_leggings",
     "count": 1
   }
 }

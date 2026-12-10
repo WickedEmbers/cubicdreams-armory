@@ -3,11 +3,11 @@ Usage: python3 make_textures.py <assets/cubicdreams_armory/textures folder> [pre
 import os, sys
 from PIL import Image
 
-# Two looks. Wooden (planks): light, plain planks with pale binding strips. Reinforced (logs): darker wood with dark bark bands.
+# Two looks. Light Wood (planks): light, plain planks with pale binding strips. Heavy Wood (logs): darker wood with dark bark bands.
 LOOKS = {
-    "wood": dict(O=(60, 44, 26), D=(128, 98, 60), M=(176, 140, 88), L=(204, 170, 112), H=(226, 198, 140), S=(214, 186, 132), s=(166, 132, 84),
+    "light_wood": dict(O=(60, 44, 26), D=(128, 98, 60), M=(176, 140, 88), L=(204, 170, 112), H=(226, 198, 140), S=(214, 186, 132), s=(166, 132, 84),
                  alt=(188, 152, 98)),
-    "reinforced_wood": dict(O=(36, 24, 14), D=(86, 60, 34), M=(124, 90, 54), L=(156, 118, 72), H=(184, 146, 96), S=(70, 50, 30), s=(50, 36, 22),
+    "heavy_wood": dict(O=(36, 24, 14), D=(86, 60, 34), M=(124, 90, 54), L=(156, 118, 72), H=(184, 146, 96), S=(70, 50, 30), s=(50, 36, 22),
                             alt=(134, 98, 60)),
 }
 O = D = M = L = H = S = s = ALT = None
@@ -133,8 +133,9 @@ def armor_layers():
     l2 = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
     # Layer 1: helmet (head box 8x8x8 at 0,0), chestplate (body 8x12x4 at 16,16; arms 4x12x4 at 40,16), boots (legs 4x12x4 at 0,16, bottom rows).
     paint(l1, 0, 0, 8, 8, 8, lash=(5,))
-    for x in range(10, 14):  # face opening on the helmet front (eye and mouth area)
-        for y in range(13, 16): l1.putpixel((x, y), (0, 0, 0, 0))
+    for x in range(8, 16):  # open face: the helmet front keeps its top 3 rows and a 1 px rim down the sides
+        for y in range(11, 16):
+            if x not in (8, 15) or y > 13: l1.putpixel((x, y), (0, 0, 0, 0))
     paint(l1, 16, 16, 8, 12, 4, lash=(3, 8))
     paint(l1, 40, 16, 4, 12, 4, rows=(0, 5), lash=(3,))
     paint(l1, 0, 16, 4, 12, 4, rows=(7, 11), lash=(9,))
@@ -167,7 +168,7 @@ if __name__ == "__main__":
     root = sys.argv[1]
     os.makedirs(f"{root}/item", exist_ok=True); os.makedirs(f"{root}/models/armor", exist_ok=True)
     rows = []
-    for look, prefix in (("wood", "wooden"), ("reinforced_wood", "reinforced_wooden")):
+    for look, prefix in (("light_wood", "light_wood"), ("heavy_wood", "heavy_wood")):
         use(look)
         icons = []
         for name, g in ICONS.items():

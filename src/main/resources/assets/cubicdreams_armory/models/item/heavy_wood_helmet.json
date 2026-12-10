@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "cubicdreams_armory:item/heavy_wood_helmet"
+  }
+}

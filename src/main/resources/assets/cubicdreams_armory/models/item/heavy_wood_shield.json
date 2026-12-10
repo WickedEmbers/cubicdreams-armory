@@ -1,7 +1,7 @@
 {
   "gui_light": "front",
   "textures": {
-    "t": "cubicdreams_armory:item/wooden_shield_model",
+    "t": "cubicdreams_armory:item/heavy_wood_shield_model",
     "particle": "minecraft:block/oak_planks"
   },
   "elements": [
@@ -268,7 +268,7 @@
       "predicate": {
         "minecraft:blocking": 1
       },
-      "model": "cubicdreams_armory:item/wooden_shield_blocking"
+      "model": "cubicdreams_armory:item/heavy_wood_shield_blocking"
     }
   ]
 }

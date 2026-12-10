@@ -3,15 +3,16 @@
   "category": "equipment",
   "pattern": [
     "X X",
-    "X X"
+    "XXX",
+    "XXX"
   ],
   "key": {
     "X": {
-      "tag": "minecraft:logs"
+      "tag": "minecraft:planks"
     }
   },
   "result": {
-    "id": "cubicdreams_armory:reinforced_wooden_boots",
+    "id": "cubicdreams_armory:light_wood_chestplate",
     "count": 1
   }
 }
