@@ -23,7 +23,7 @@ public final class WoodArmorTests {
 
     private static void check(GameTestHelper h, boolean ok, String what) { if (!ok) h.fail(what); }
 
-    /** A1: a full set gives 9 armour points (helmet 1, chest 4, legs 3, boots 1), no toughness. */
+    /** A1: a full set gives 6 armour points (helmet 1, chest 2, legs 2, boots 1), no toughness. */
     @GameTest(template = EMPTY)
     public static void fullSetArmor(GameTestHelper h) {
         double armor = 0, tough = 0;
@@ -33,7 +33,7 @@ public final class WoodArmorTests {
                 if (e.attribute().is(Attributes.ARMOR)) armor += e.modifier().amount();
                 if (e.attribute().is(Attributes.ARMOR_TOUGHNESS)) tough += e.modifier().amount();
             }
-        check(h, armor == 9.0, "armour 9, was " + armor);
+        check(h, armor == 6.0, "armour 6, was " + armor);
         check(h, tough == 0.0, "no toughness");
         h.succeed();
     }

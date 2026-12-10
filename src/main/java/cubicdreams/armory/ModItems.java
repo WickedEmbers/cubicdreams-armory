@@ -22,12 +22,12 @@ public final class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(CubicDreamsArmory.MOD_ID);
 
     /**
-     * Wood: 9 armour in total (helmet 1, chest 4, legs 3, boots 1), between leather (7) and chainmail (12). Enchantability 15 like leather.
+     * Wood: 6 armour in total (helmet 1, chest 2, legs 2, boots 1), just below leather (7). (0.1.0 had 9, which was more than leather.) Enchantability 15 like leather.
      * Worn textures: textures/models/armor/wood_layer_1.png and wood_layer_2.png. Repaired with planks.
      */
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> WOOD = ARMOR_MATERIALS.register("wood", () -> new ArmorMaterial(
-            new EnumMap<>(Map.of(ArmorItem.Type.HELMET, 1, ArmorItem.Type.CHESTPLATE, 4, ArmorItem.Type.LEGGINGS, 3,
-                    ArmorItem.Type.BOOTS, 1, ArmorItem.Type.BODY, 4)),
+            new EnumMap<>(Map.of(ArmorItem.Type.HELMET, 1, ArmorItem.Type.CHESTPLATE, 2, ArmorItem.Type.LEGGINGS, 2,
+                    ArmorItem.Type.BOOTS, 1, ArmorItem.Type.BODY, 2)),
             15, SoundEvents.ARMOR_EQUIP_LEATHER, () -> Ingredient.of(ItemTags.PLANKS),
             List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(CubicDreamsArmory.MOD_ID, "wood"))), 0.0F, 0.0F));
 

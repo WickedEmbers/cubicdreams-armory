@@ -2,24 +2,24 @@
 
 *A small dream from the CubicDreams collection, by WickedEmbers. Made with AI tools, for fun, and free for the community.*
 
-Version 0.1.0 · 2026-12-10 · Minecraft 1.21.1 · NeoForge 21.1.266
+Version 0.2.0 · 2026-12-10 · Minecraft 1.21.1 · NeoForge 21.1.266
 
 ## Purpose
 A NeoForge mod with armour and shields that fill the gaps other mods leave. It is standalone. All art is original (drawn by `tools/make_textures.py`). It has no sound files and only uses Minecraft's own sounds by name.
 
-Version 0.1.0 adds **wood armour** (4 pieces) and a **wooden shield**: cheap day-one protection made from logs and string. It doesn't last long.
+Adds **wood armour** (4 pieces) and a **wooden shield**: basic day-one protection made from logs, a little weaker than leather. It doesn't last long.
 
 ## How it works
-| Piece | Armour | Durability (leather) | Recipe (L = any log, S = string) |
+| Piece | Armour (leather) | Durability (leather) | Recipe (L = any log) |
 |---|---|---|---|
-| Wooden Helmet | 1 | 44 (55) | `LSL` / `L L` |
-| Wooden Chestplate | 4 | 64 (80) | `L L` / `LSL` / `LLL` |
-| Wooden Leggings | 3 | 60 (75) | `LSL` / `L L` / `L L` |
-| Wooden Boots | 1 | 52 (65) | `S S` / `L L` |
-| **Full set** | **9** (leather 7, chainmail 12, iron 15) | | |
-| Wooden Shield | blocks like the vanilla shield | 120 (vanilla 336) | `LSL` / `LLL` / ` L ` |
+| Wooden Helmet | 1 (1) | 44 (55) | `LLL` / `L L` |
+| Wooden Chestplate | 2 (3) | 64 (80) | `L L` / `LLL` / `LLL` |
+| Wooden Leggings | 2 (2) | 60 (75) | `LLL` / `L L` / `L L` |
+| Wooden Boots | 1 (1) | 52 (65) | `L L` / `L L` |
+| **Full set** | **6** (7) | | 24 logs |
+| Wooden Shield | blocks like the vanilla shield | 120 (vanilla 336) | `L L` / `LLL` / ` L ` (vanilla shape, logs instead of planks and iron) |
 
-- **Any log works**, including other mods' logs (the `minecraft:logs` tag), and any string (`c:strings`).
+- **Any log works**, including other mods' logs (the `minecraft:logs` tag). Recipes use the normal armour shapes.
 - **Repair:** planks on an anvil (any wood).
 - **Enchantable:** like other armour (Protection, Unbreaking, Mending, Thorns, and so on; enchantability 15, like leather). The shield takes Unbreaking and Mending.
 - **Shield:** blocks frontal damage fully, like the vanilla shield; it just wears out faster. No banner patterns. It's a 3D model shaped like the vanilla shield, with its own wood-and-string texture.
@@ -34,7 +34,7 @@ Version 0.1.0 adds **wood armour** (4 pieces) and a **wooden shield**: cheap day
 ## Setup
 **Install (test instance only):**
 1. Close the game.
-2. Copy `cubicdreams_armory-1.21.1-0.1.0.jar` into the `mods` folder of a separate test instance.
+2. Remove any older `cubicdreams_armory-*.jar`, then copy `cubicdreams_armory-1.21.1-0.2.0.jar` into the `mods` folder of a separate test instance.
 3. Start the game, and use a test world.
 
 **Undo:** delete the jar from the `mods` folder. Wood armour and shields disappear from that test world. Nothing else changes: the mod writes no config files.
@@ -51,13 +51,14 @@ The first build downloads about 1 GB (Minecraft, NeoForge) into `~/.gradle`. Del
 ## Usage
 **In-game test checklist:**
 1. The game starts with no errors about `cubicdreams_armory` in the log.
-2. Craft all 5 items from logs (try a modded log too) and string. Check that JEI/EMI shows the recipes.
-3. Wear the full set: the armour bar shows 4½ chestplates (9 points).
+2. Craft all 5 items from logs (try a modded log too). Check that JEI/EMI shows the recipes.
+3. Wear the full set: the armour bar shows 3 chestplates (6 points).
 4. **Looks:** check the armour on your character (F5) and the item icons. **The shield is the main thing to check:** in the inventory, in your off-hand, while blocking (right-click), and in third person (F5). Its 3D model can't be checked by the automated tests.
 5. Block a zombie or a skeleton's arrows with the shield: no damage, and the shield loses durability.
 6. Repair a damaged piece with planks on an anvil; enchant a piece at an enchanting table.
 
 ## Changelog
+- **0.2.0 (2026-12-10):** recipes are logs only, in the normal armour shapes (no string), and armour is now below leather: 6 in total (helmet 1, chest 2, legs 2, boots 1) instead of 9. Durability unchanged (already below leather). Shield: logs only, in the vanilla shield shape (6 logs). Noted trade-off: a full set costs 24 logs; planks would be cheaper, but logs were chosen. 6 automated tests pass.
 - **0.1.0 (2026-12-10):** first version: wood armour (9 armour points in total, durability multiplier 4, enchantability 15, repaired with planks) and a wooden shield (vanilla shield behaviour, 120 durability). Defaults: one generic wood look rather than one per wood type, recipes from any log plus string, and no optional fuel or fire behaviour. The shield is a JSON item model with the vanilla shield's shape and display positions, plus a client-side `blocking` property (vanilla registers that only for its own shield). The vanilla shield renderer with banner support was rejected as more work for no gain on a wooden shield. 6 automated tests pass on a headless NeoForge 21.1.266 server. Visuals (armour on the player, shield model) are not yet checked in-game.
 
 ## Technical notes

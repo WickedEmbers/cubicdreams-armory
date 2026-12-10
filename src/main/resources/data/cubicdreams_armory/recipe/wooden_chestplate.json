@@ -3,15 +3,12 @@
   "category": "equipment",
   "pattern": [
     "L L",
-    "LSL",
+    "LLL",
     "LLL"
   ],
   "key": {
     "L": {
       "tag": "minecraft:logs"
-    },
-    "S": {
-      "tag": "c:strings"
     }
   },
   "result": {
