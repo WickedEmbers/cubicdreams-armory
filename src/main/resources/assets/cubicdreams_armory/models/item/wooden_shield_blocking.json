@@ -1,8 +1,8 @@
 {
   "gui_light": "front",
   "textures": {
-    "t": "cubicdreams_armory:item/light_wood_shield_model",
-    "particle": "minecraft:block/oak_planks"
+    "t": "cubicdreams_armory:item/wooden_shield_model",
+    "particle": "minecraft:block/oak_log"
   },
   "elements": [
     {

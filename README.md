@@ -2,28 +2,31 @@
 
 *A small dream from the CubicDreams collection, by WickedEmbers. Made with AI tools, for fun, and free for the community.*
 
-Version 0.4.0 · 2026-12-10 · Minecraft 1.21.1 · NeoForge 21.1.266
+Version 0.5.0 · 2026-12-10 · Minecraft 1.21.1 · NeoForge 21.1.266
 
 ## Purpose
-A NeoForge mod with armour and shields that fill the gaps other mods leave. It is standalone. All art is original (drawn by `tools/make_textures.py`). It has no sound files and only uses Minecraft's own sounds by name.
+A NeoForge mod with armour and shields that fill the gaps other mods leave. It is standalone. All art is original (drawn by `tools/make_textures.py`, no emblems or designs from other games). It has no sound files and only uses Minecraft's own sounds by name.
 
-It adds two tiers of day-one wood armour, each with a matching shield: **Light Wood** (planks, really weak) and **Heavy Wood** (logs, just below leather). Both wear out quickly.
+It adds **wood armour**: a cheap day-one set made from logs, with a rough, jagged bark look. It's as protective as leather but wears out sooner. A matching **Wooden Shield** goes with it.
 
 ## How it works
-| Piece | Light Wood (planks) armour / durability | Heavy Wood (logs) armour / durability | Leather, for comparison | Recipe shape (X = planks or logs) |
-|---|---|---|---|---|
-| Helmet | 1 / 33 | 1 / 44 | 1 / 55 | `XXX` / `X X` |
-| Chestplate | 1 / 48 | 2 / 64 | 3 / 80 | `X X` / `XXX` / `XXX` |
-| Leggings | 1 / 45 | 2 / 60 | 2 / 75 | `XXX` / `X X` / `X X` |
-| Boots | 1 / 39 | 1 / 52 | 1 / 65 | `X X` / `X X` |
-| **Full set** | **4** armour, 24 planks | **6** armour, 24 logs | 7 | |
-| Shield | 30 uses | 60 uses | vanilla shield: 336 | `X X` / `XXX` / ` X ` (vanilla shield shape, wood instead of iron) |
+Everything follows the normal vanilla rules for armour and shields; only the numbers differ.
 
-- **Any planks / any log work**, including other mods' wood (`minecraft:planks`, `minecraft:logs`). No recipe conflicts with the same shape and ingredient were found in the ATM10 8.6 recipe scan.
-- **Repair:** planks on an anvil (any wood), for both tiers.
-- **Enchantable:** like other armour (Protection, Unbreaking, Mending, Thorns and so on; enchantability 15, like leather). Shields take Unbreaking and Mending.
-- **Shields:** block frontal damage fully, like the vanilla shield; they just wear out faster. No banner patterns. 3D models shaped like the vanilla shield, with their own textures.
-- **Looks:** Light Wood is light planks with pale binding strips; Heavy Wood is darker wood with dark bark bands. The helmet leaves the face open. `tools/make_mockup.py` draws a flat front-view preview.
+| Item | Armour | Durability | Leather / vanilla, for comparison | Recipe (L = any log, P = any planks) |
+|---|---|---|---|---|
+| Wooden Helmet | 1 | 48 | 1 / 55 | `LLL` / `L L` |
+| Wooden Chestplate | 3 | 48 | 3 / 80 | `L L` / `LLL` / `LLL` |
+| Wooden Leggings | 2 | 48 | 2 / 75 | `LLL` / `L L` / `L L` |
+| Wooden Boots | 1 | 48 | 1 / 65 | `L L` / `L L` |
+| **Full set** | **7** (same as leather) | | 7 | 24 logs |
+| Wooden Shield | blocks fully, like any shield | 84 | vanilla shield: 336 | `LLL` / `LPL` / `LLL` |
+
+- **Armour wear (vanilla rule):** each hit wears every worn piece by the damage ÷ 4, at least 1. So ordinary mob hits (up to 7 damage) cost 1 each, and each piece lasts about 48 of them; big hits wear it faster.
+- **Shield wear (vanilla rule):** hits under 3 damage cost nothing; bigger hits cost 1 + the damage. A Normal-difficulty zombie hit (3) costs 4, so the shield lasts about 21 zombie blocks, against the vanilla shield's 84. In every case it lasts a quarter as long as a vanilla shield.
+- **Repair** on an anvil: armour with logs, the shield with planks (the vanilla shield's rule).
+- **Enchanting:** normal rules, including Unbreaking and Mending (enchantability 15, like leather).
+- **Any log / any planks work**, including other mods' wood. No recipe clashes were found in the ATM10 8.6 recipe scan (Modern Industrialization's "easy chest" is 8 logs around an *empty* centre, so it doesn't clash with the shield).
+- **Look:** rough, dark bark with jagged lower edges; the helmet leaves the face open. The shield is an upright slab of ragged bark bound with two twine wraps, on the vanilla shield's shape. `tools/make_mockup.py` draws a flat front-view preview.
 - Equip sound: Minecraft's leather armour sound. Found in the creative "Combat" tab.
 - Tags: `minecraft:head_armor` / `chest_armor` / `leg_armor` / `foot_armor`, `c:armors`, `c:tools/shield`.
 
@@ -35,30 +38,33 @@ It adds two tiers of day-one wood armour, each with a matching shield: **Light W
 ## Setup
 **Install (test instance only):**
 1. Close the game.
-2. Remove any older `cubicdreams_armory-*.jar`, then copy `cubicdreams_armory-1.21.1-0.4.0.jar` into the `mods` folder of a separate test instance.
-3. Start the game, and use a test world.
+2. Remove any older `cubicdreams_armory-*.jar` from the `mods` folder of a separate test instance.
+3. Copy `cubicdreams_armory-1.21.1-0.5.0.jar` into that `mods` folder.
+4. Start the game, and use a test world.
 
-**Undo:** delete the jar from the `mods` folder. Wood armour and shields disappear from that test world. Nothing else changes: the mod writes no config files.
+**Undo:** delete the jar from the `mods` folder. The wood armour and shield disappear from that test world. Nothing else changes: the mod writes no config files.
 
 **Build from source:**
 ```
 git clone https://github.com/WickedEmbers/cubicdreams-armory && cd cubicdreams-armory
 ./gradlew build              # jar appears in build/libs/
 ./gradlew runGameTestServer  # 6 automated tests on a headless server
-python3 tools/make_textures.py src/main/resources/assets/cubicdreams_armory/textures preview.png   # optional: redraw textures
+python3 tools/make_textures.py src/main/resources/assets/cubicdreams_armory/textures            # optional: redraw textures
+python3 tools/make_mockup.py src/main/resources/assets/cubicdreams_armory/textures preview.png  # optional: preview sheet
 ```
 The first build downloads about 1 GB (Minecraft, NeoForge) into `~/.gradle`. Delete `~/.gradle/caches` afterwards if you want it gone. Test runs create a `run/` folder in the project; delete it when done.
 
 ## Usage
 **In-game test checklist:**
 1. The game starts with no errors about `cubicdreams_armory` in the log.
-2. Craft all 10 items (try modded planks and logs too). JEI/EMI shows the recipes.
-3. Wear each full set: the armour bar shows 2 chestplates (Light Wood, 4 points) and 3 chestplates (Heavy Wood, 6 points).
-4. **Looks:** check the armour on your character (F5) and the item icons. **The shields are the main thing to check:** in the inventory, in your off-hand, while blocking (right-click), and in third person (F5). Their 3D model can't be checked by the automated tests.
-5. Block a zombie or a skeleton's arrows with a shield: no damage, and the shield loses durability.
-6. Repair a damaged piece with planks on an anvil; enchant a piece at an enchanting table.
+2. Craft all 5 items (try a modded log and modded planks too). JEI/EMI shows the recipes.
+3. Wear the full set: the armour bar shows 3½ chestplates (7 points), like leather.
+4. **Looks:** the armour on your character (F5) and the item icons. **The shield is the main thing to check:** in the inventory, in your off-hand, while blocking (right-click), and in third person (F5). Its 3D model can't be checked by the automated tests. Its ragged outline uses transparent pixels, which should show as see-through.
+5. Block a zombie with the shield: no damage, and the shield loses about 4 durability per hit.
+6. Repair a damaged chestplate with logs on an anvil; enchant a piece at an enchanting table.
 
 ## Changelog
+- **0.5.0 (2026-12-10):** redesign, designed on paper first, replacing the quick builds 0.1.0–0.4.0. One set only (the light/planks tier was dropped). Name "Wood" like the vanilla sets (Wooden Helmet and so on; Barkwood, Woodbark, Bark, Log, Light/Heavy Wood rejected). Jagged bark look. Armour like leather (7) with 48 durability per piece; Wooden Shield with 84 durability (1/4 of vanilla), recipe 8 logs around 1 plank. Normal rules for everything: enchanting including Unbreaking and Mending, repair with logs (armour) and planks (shield), vanilla shield wear. Rejected: partial blocking (players would find it unfair), a "1 durability per block" shield rule (it would outlast vanilla shields against big hits), blocking Unbreaking/Mending and anvil repair (no special rules, to keep it predictable). Item IDs reset to `wooden_*` and the armour material to `wood`; items from 0.4.0 test worlds disappear. 6 automated tests pass.
 - **0.4.0 (2026-12-10):** renamed the tiers **Light Wood** (planks) and **Heavy Wood** (logs). Item IDs changed with them (`light_wood_*`, `heavy_wood_*`; armour materials `light_wood`, `heavy_wood`), which is safe because only test worlds have the old IDs; items from 0.3.0 disappear from those worlds. Shields halved: Light 30 uses, Heavy 60 (very low durability is intended). Armour durability unchanged (already low). Helmet texture now leaves the face open (the 0.3.0 one covered the whole face). Added `tools/make_mockup.py` for a flat front-view preview. 6 automated tests pass.
 - **0.3.0 (2026-12-10):** redesign: two tiers. **Wooden** (planks, really weak): 4 armour (1/1/1/1), durability multiplier 3 (33/48/45/39), shield 60. **Reinforced Wooden** (logs, just below leather): 6 armour (1/2/2/1), multiplier 4 (44/64/60/52), shield 120. All recipes use the normal armour shapes with planks or logs only (no string); shields use the vanilla shield shape with wood in place of the iron. Second armour material `cubicdreams_armory:reinforced_wood`, new textures for both looks. Names: "Wooden" and "Reinforced Wooden". 0.2.0 (logs-only, 6 armour, one tier) was superseded the same day and shouldn't be used. 6 automated tests pass.
 - **0.2.0 (2026-12-10):** recipes are logs only, in the normal armour shapes (no string), and armour is now below leather: 6 in total (helmet 1, chest 2, legs 2, boots 1) instead of 9. Durability unchanged (already below leather). Shield: logs only, in the vanilla shield shape (6 logs). Noted trade-off: a full set costs 24 logs; planks would be cheaper, but logs were chosen. 6 automated tests pass.
@@ -66,9 +72,10 @@ The first build downloads about 1 GB (Minecraft, NeoForge) into `~/.gradle`. Del
 
 ## Technical notes
 - Built against: Minecraft 1.21.1, NeoForge 21.1.266, ModDevGradle 2.0.149, Parchment 2024.11.17, Gradle 9.2.1, Java 21.
-- Code: `src/main/java/cubicdreams/armory/` — `CubicDreamsArmory` (mod class, creative tab), `ModItems` (armour materials `cubicdreams_armory:light_wood` and `heavy_wood` in the ARMOR_MATERIAL registry, items), `client/ClientSetup` (blocking item property).
-- Worn armour textures: `assets/cubicdreams_armory/textures/models/armor/<material>_layer_1.png` / `_layer_2.png` (64×32, standard humanoid box UV layout, painted by `tools/make_textures.py`).
-- Shield models: `models/item/<tier>_shield.json` (+ `_blocking`). Elements: plate from [-6,-11,1] to [6,11,2], handle [-1,-3,-5] to [1,3,1]. These are the vanilla `ShieldModel` boxes converted from the item renderer's flipped space. Textures `item/<tier>_shield_model.png` (64×64; UV units of 4 px). If it renders in the wrong place, the element coordinates or display transforms are the first suspects.
+- Code: `src/main/java/cubicdreams/armory/` — `CubicDreamsArmory` (mod class, creative tab), `ModItems` (armour material `cubicdreams_armory:wood` in the ARMOR_MATERIAL registry; items), `client/ClientSetup` (the `minecraft:blocking` item property for our shields; vanilla registers it only for its own shield).
+- Worn armour textures: `assets/cubicdreams_armory/textures/models/armor/wood_layer_1.png` / `_layer_2.png` (64×32, standard humanoid box UV layout, painted by `tools/make_textures.py`; jagged edges are transparent pixels on the last row of each piece).
+- Shield model: `models/item/wooden_shield.json` (+ `_blocking`). Elements: plate from [-6,-11,1] to [6,11,2], handle [-1,-3,-5] to [1,3,1]. These are the vanilla `ShieldModel` boxes converted from the item renderer's flipped space, with display transforms copied from vanilla `shield.json` / `shield_blocking.json`. Texture `item/wooden_shield_model.png` (64×64; UV units of 4 px). If it renders in the wrong place, the element coordinates or display transforms are the first suspects.
+- Verified in the NeoForge 21.1.266 source: armour wear = max(1, damage / 4) per piece per hit (`LivingEntity#doHurtEquipment` → `CommonHooks.onArmorHurt`); shield wear = 0 under 3 damage, else 1 + floor(damage) (`Player#hurtCurrentlyUsedShield`); `LivingShieldBlockEvent#setShieldDamage` exists but isn't used (see changelog).
 - Tests: `src/gametest/` (own source set, not shipped). Template `empty` is a 5×5×5 air structure.
 - License: LGPL-3.0-or-later. The texts are in `COPYING.LESSER` and `COPYING`.
 

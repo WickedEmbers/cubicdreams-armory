@@ -1,12 +1,8 @@
 {
   "values": [
-    "cubicdreams_armory:light_wood_helmet",
-    "cubicdreams_armory:light_wood_chestplate",
-    "cubicdreams_armory:light_wood_leggings",
-    "cubicdreams_armory:light_wood_boots",
-    "cubicdreams_armory:heavy_wood_helmet",
-    "cubicdreams_armory:heavy_wood_chestplate",
-    "cubicdreams_armory:heavy_wood_leggings",
-    "cubicdreams_armory:heavy_wood_boots"
+    "cubicdreams_armory:wooden_helmet",
+    "cubicdreams_armory:wooden_chestplate",
+    "cubicdreams_armory:wooden_leggings",
+    "cubicdreams_armory:wooden_boots"
   ]
 }

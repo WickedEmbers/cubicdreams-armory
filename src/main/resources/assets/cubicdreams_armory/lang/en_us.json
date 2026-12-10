@@ -1,12 +1,7 @@
 {
-  "item.cubicdreams_armory.light_wood_helmet": "Light Wood Helmet",
-  "item.cubicdreams_armory.light_wood_chestplate": "Light Wood Chestplate",
-  "item.cubicdreams_armory.light_wood_leggings": "Light Wood Leggings",
-  "item.cubicdreams_armory.light_wood_boots": "Light Wood Boots",
-  "item.cubicdreams_armory.light_wood_shield": "Light Wood Shield",
-  "item.cubicdreams_armory.heavy_wood_helmet": "Heavy Wood Helmet",
-  "item.cubicdreams_armory.heavy_wood_chestplate": "Heavy Wood Chestplate",
-  "item.cubicdreams_armory.heavy_wood_leggings": "Heavy Wood Leggings",
-  "item.cubicdreams_armory.heavy_wood_boots": "Heavy Wood Boots",
-  "item.cubicdreams_armory.heavy_wood_shield": "Heavy Wood Shield"
+  "item.cubicdreams_armory.wooden_helmet": "Wooden Helmet",
+  "item.cubicdreams_armory.wooden_chestplate": "Wooden Chestplate",
+  "item.cubicdreams_armory.wooden_leggings": "Wooden Leggings",
+  "item.cubicdreams_armory.wooden_boots": "Wooden Boots",
+  "item.cubicdreams_armory.wooden_shield": "Wooden Shield"
 }

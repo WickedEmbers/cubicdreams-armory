@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "cubicdreams_armory:item/light_wood_helmet"
+    "layer0": "cubicdreams_armory:item/wooden_boots"
   }
 }
