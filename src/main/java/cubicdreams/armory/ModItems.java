@@ -21,30 +21,41 @@ public final class ModItems {
     public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, CubicDreamsArmory.MOD_ID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(CubicDreamsArmory.MOD_ID);
 
-    /**
-     * Wood: 6 armour in total (helmet 1, chest 2, legs 2, boots 1), just below leather (7). (0.1.0 had 9, which was more than leather.) Enchantability 15 like leather.
-     * Worn textures: textures/models/armor/wood_layer_1.png and wood_layer_2.png. Repaired with planks.
-     */
-    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> WOOD = ARMOR_MATERIALS.register("wood", () -> new ArmorMaterial(
-            new EnumMap<>(Map.of(ArmorItem.Type.HELMET, 1, ArmorItem.Type.CHESTPLATE, 2, ArmorItem.Type.LEGGINGS, 2,
-                    ArmorItem.Type.BOOTS, 1, ArmorItem.Type.BODY, 2)),
-            15, SoundEvents.ARMOR_EQUIP_LEATHER, () -> Ingredient.of(ItemTags.PLANKS),
-            List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(CubicDreamsArmory.MOD_ID, "wood"))), 0.0F, 0.0F));
+    /** Wooden (planks): really weak. 4 armour (1/1/1/1); leather is 7. Worn textures: textures/models/armor/wood_layer_1/2.png. */
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> WOOD = material("wood", 1, 1, 1, 1);
+    /** Reinforced Wooden (logs): just below leather. 6 armour (1/2/2/1). Worn textures: reinforced_wood_layer_1/2.png. */
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> REINFORCED_WOOD = material("reinforced_wood", 1, 2, 2, 1);
 
-    /** Durability multiplier 4 (leather is 5): helmet 44, chestplate 64, leggings 60, boots 52. */
-    private static final int WOOD_DURABILITY = 4;
+    // Durability multipliers (leather is 5): Wooden 3 -> 33/48/45/39; Reinforced 4 -> 44/64/60/52.
+    public static final DeferredItem<ArmorItem> WOODEN_HELMET = armor("wooden_helmet", WOOD, ArmorItem.Type.HELMET, 3);
+    public static final DeferredItem<ArmorItem> WOODEN_CHESTPLATE = armor("wooden_chestplate", WOOD, ArmorItem.Type.CHESTPLATE, 3);
+    public static final DeferredItem<ArmorItem> WOODEN_LEGGINGS = armor("wooden_leggings", WOOD, ArmorItem.Type.LEGGINGS, 3);
+    public static final DeferredItem<ArmorItem> WOODEN_BOOTS = armor("wooden_boots", WOOD, ArmorItem.Type.BOOTS, 3);
+    public static final DeferredItem<ArmorItem> REINFORCED_WOODEN_HELMET = armor("reinforced_wooden_helmet", REINFORCED_WOOD, ArmorItem.Type.HELMET, 4);
+    public static final DeferredItem<ArmorItem> REINFORCED_WOODEN_CHESTPLATE = armor("reinforced_wooden_chestplate", REINFORCED_WOOD, ArmorItem.Type.CHESTPLATE, 4);
+    public static final DeferredItem<ArmorItem> REINFORCED_WOODEN_LEGGINGS = armor("reinforced_wooden_leggings", REINFORCED_WOOD, ArmorItem.Type.LEGGINGS, 4);
+    public static final DeferredItem<ArmorItem> REINFORCED_WOODEN_BOOTS = armor("reinforced_wooden_boots", REINFORCED_WOOD, ArmorItem.Type.BOOTS, 4);
 
-    public static final DeferredItem<ArmorItem> WOODEN_HELMET = armor("wooden_helmet", ArmorItem.Type.HELMET);
-    public static final DeferredItem<ArmorItem> WOODEN_CHESTPLATE = armor("wooden_chestplate", ArmorItem.Type.CHESTPLATE);
-    public static final DeferredItem<ArmorItem> WOODEN_LEGGINGS = armor("wooden_leggings", ArmorItem.Type.LEGGINGS);
-    public static final DeferredItem<ArmorItem> WOODEN_BOOTS = armor("wooden_boots", ArmorItem.Type.BOOTS);
-
-    /** Blocks exactly like the vanilla shield (repaired with planks, as vanilla), but 120 durability instead of 336. No banner patterns. */
-    public static final DeferredItem<ShieldItem> WOODEN_SHIELD = ITEMS.register("wooden_shield",
+    /** Shields block exactly like the vanilla one (repaired with planks, as vanilla) but wear out faster: 60 and 120 uses (vanilla 336). */
+    public static final DeferredItem<ShieldItem> WOODEN_SHIELD = ITEMS.register("wooden_shield", () -> new ShieldItem(new Item.Properties().durability(60)));
+    public static final DeferredItem<ShieldItem> REINFORCED_WOODEN_SHIELD = ITEMS.register("reinforced_wooden_shield",
             () -> new ShieldItem(new Item.Properties().durability(120)));
 
-    private static DeferredItem<ArmorItem> armor(String name, ArmorItem.Type type) {
-        return ITEMS.register(name, () -> new ArmorItem(WOOD, type, new Item.Properties().durability(type.getDurability(WOOD_DURABILITY))));
+    public static final List<DeferredItem<? extends Item>> ALL = List.of(WOODEN_HELMET, WOODEN_CHESTPLATE, WOODEN_LEGGINGS, WOODEN_BOOTS, WOODEN_SHIELD,
+            REINFORCED_WOODEN_HELMET, REINFORCED_WOODEN_CHESTPLATE, REINFORCED_WOODEN_LEGGINGS, REINFORCED_WOODEN_BOOTS, REINFORCED_WOODEN_SHIELD);
+    public static final List<DeferredItem<ShieldItem>> SHIELDS = List.of(WOODEN_SHIELD, REINFORCED_WOODEN_SHIELD);
+
+    /** Enchantability 15 (like leather), leather equip sound, repaired with planks. */
+    private static DeferredHolder<ArmorMaterial, ArmorMaterial> material(String name, int helmet, int chest, int legs, int boots) {
+        return ARMOR_MATERIALS.register(name, () -> new ArmorMaterial(
+                new EnumMap<>(Map.of(ArmorItem.Type.HELMET, helmet, ArmorItem.Type.CHESTPLATE, chest, ArmorItem.Type.LEGGINGS, legs,
+                        ArmorItem.Type.BOOTS, boots, ArmorItem.Type.BODY, chest)),
+                15, SoundEvents.ARMOR_EQUIP_LEATHER, () -> Ingredient.of(ItemTags.PLANKS),
+                List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(CubicDreamsArmory.MOD_ID, name))), 0.0F, 0.0F));
+    }
+
+    private static DeferredItem<ArmorItem> armor(String name, DeferredHolder<ArmorMaterial, ArmorMaterial> material, ArmorItem.Type type, int durability) {
+        return ITEMS.register(name, () -> new ArmorItem(material, type, new Item.Properties().durability(type.getDurability(durability))));
     }
 
     private ModItems() {}

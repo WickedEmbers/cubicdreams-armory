@@ -2,12 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "pattern": [
-    "LLL",
-    "L L"
+    "XXX",
+    "X X"
   ],
   "key": {
-    "L": {
-      "tag": "minecraft:logs"
+    "X": {
+      "tag": "minecraft:planks"
     }
   },
   "result": {

@@ -3,9 +3,20 @@ Usage: python3 make_textures.py <assets/cubicdreams_armory/textures folder> [pre
 import os, sys
 from PIL import Image
 
-O = (52, 36, 20); D = (104, 78, 47); M = (150, 116, 72); L = (184, 148, 94); H = (212, 180, 120)
-S = (222, 222, 210); s = (160, 160, 150)  # string light / shadow
-PAL = {"O": O, "D": D, "M": M, "L": L, "H": H, "S": S, "s": s}
+# Two looks. Wooden (planks): light, plain planks with pale binding strips. Reinforced (logs): darker wood with dark bark bands.
+LOOKS = {
+    "wood": dict(O=(60, 44, 26), D=(128, 98, 60), M=(176, 140, 88), L=(204, 170, 112), H=(226, 198, 140), S=(214, 186, 132), s=(166, 132, 84),
+                 alt=(188, 152, 98)),
+    "reinforced_wood": dict(O=(36, 24, 14), D=(86, 60, 34), M=(124, 90, 54), L=(156, 118, 72), H=(184, 146, 96), S=(70, 50, 30), s=(50, 36, 22),
+                            alt=(134, 98, 60)),
+}
+O = D = M = L = H = S = s = ALT = None
+PAL = {}
+
+def use(look):
+    global O, D, M, L, H, S, s, ALT, PAL
+    c = LOOKS[look]; O, D, M, L, H, S, s, ALT = (c[k] for k in ("O", "D", "M", "L", "H", "S", "s", "alt"))
+    PAL = {"O": O, "D": D, "M": M, "L": L, "H": H, "S": S, "s": s}
 
 ICONS = {
 "wooden_helmet": """
@@ -93,7 +104,7 @@ def plank(x, y, vertical=False):
     a, b = (x, y) if vertical else (y, x)
     if a % 4 == 3: return D
     if (b * 7 + a * 3) % 11 == 0: return L
-    return M if (a // 4) % 2 == 0 else (160, 124, 78)
+    return M if (a // 4) % 2 == 0 else ALT
 
 def box_faces(u, v, w, h, d):
     """Minecraft box UV layout: yields (face, x0, y0, width, height)."""
@@ -155,15 +166,22 @@ def shield_texture():
 if __name__ == "__main__":
     root = sys.argv[1]
     os.makedirs(f"{root}/item", exist_ok=True); os.makedirs(f"{root}/models/armor", exist_ok=True)
-    icons = {}
-    for name, g in ICONS.items():
-        img = Image.new("RGBA", (16, 16), (0, 0, 0, 0)); grid(img, g); img.save(f"{root}/item/{name}.png"); icons[name] = img
-    l1, l2 = armor_layers()
-    l1.save(f"{root}/models/armor/wood_layer_1.png"); l2.save(f"{root}/models/armor/wood_layer_2.png")
-    sh = shield_texture(); sh.save(f"{root}/item/wooden_shield_model.png")
-    if len(sys.argv) > 2:  # preview: icons, worn layers and shield texture on grey, enlarged
-        sheet = Image.new("RGBA", (4 * 20 + 140, 70), (139, 139, 139, 255))
-        for i, img in enumerate(icons.values()): sheet.alpha_composite(img, (i * 20 + 2, 2))
-        sheet.alpha_composite(l1, (2, 22)); sheet.alpha_composite(l2, (70, 22))
-        sheet.alpha_composite(sh.crop((0, 0, 40, 28)), (140, 2))
+    rows = []
+    for look, prefix in (("wood", "wooden"), ("reinforced_wood", "reinforced_wooden")):
+        use(look)
+        icons = []
+        for name, g in ICONS.items():
+            img = Image.new("RGBA", (16, 16), (0, 0, 0, 0)); grid(img, g)
+            img.save(f"{root}/item/{name.replace('wooden', prefix)}.png"); icons.append(img)
+        l1, l2 = armor_layers()
+        l1.save(f"{root}/models/armor/{look}_layer_1.png"); l2.save(f"{root}/models/armor/{look}_layer_2.png")
+        sh = shield_texture(); sh.save(f"{root}/item/{prefix}_shield_model.png")
+        rows.append((icons, l1, l2, sh))
+    if len(sys.argv) > 2:  # preview: one row per look: icons, worn layers, shield texture; on grey, enlarged
+        sheet = Image.new("RGBA", (4 * 20 + 140 + 44, 2 * 70), (139, 139, 139, 255))
+        for r, (icons, l1, l2, sh) in enumerate(rows):
+            y = r * 70
+            for i, img in enumerate(icons): sheet.alpha_composite(img, (i * 20 + 2, y + 2))
+            sheet.alpha_composite(l1, (2, y + 22)); sheet.alpha_composite(l2, (70, y + 22))
+            sheet.alpha_composite(sh.crop((0, 0, 40, 28)), (140, y + 2))
         sheet.resize((sheet.width * 5, sheet.height * 5), Image.NEAREST).save(sys.argv[2])

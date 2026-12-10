@@ -18,7 +18,6 @@ public final class CubicDreamsArmory {
 
     private static void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.COMBAT)
-            for (var item : new net.neoforged.neoforge.registries.DeferredItem<?>[]{ModItems.WOODEN_HELMET, ModItems.WOODEN_CHESTPLATE,
-                    ModItems.WOODEN_LEGGINGS, ModItems.WOODEN_BOOTS, ModItems.WOODEN_SHIELD}) event.accept(item);
+            for (var item : ModItems.ALL) event.accept(item);
     }
 }

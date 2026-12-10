@@ -15,7 +15,7 @@ import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** Wood armour + wooden shield tests 0.1.0 (A1 to A6). Run with: ./gradlew runGameTestServer */
+/** Wood armour + wooden shield tests 0.3.0 (A1 to A6). Run with: ./gradlew runGameTestServer */
 @GameTestHolder(CubicDreamsArmory.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class WoodArmorTests {
@@ -23,29 +23,34 @@ public final class WoodArmorTests {
 
     private static void check(GameTestHelper h, boolean ok, String what) { if (!ok) h.fail(what); }
 
-    /** A1: a full set gives 6 armour points (helmet 1, chest 2, legs 2, boots 1), no toughness. */
+    private static double armor(net.minecraft.world.item.Item... items) {
+        double sum = 0;
+        for (var item : items)
+            for (var e : new ItemStack(item).getAttributeModifiers().modifiers()) if (e.attribute().is(Attributes.ARMOR)) sum += e.modifier().amount();
+        return sum;
+    }
+
+    /** A1: full sets: Wooden 4 armour, Reinforced Wooden 6 (leather 7). */
     @GameTest(template = EMPTY)
     public static void fullSetArmor(GameTestHelper h) {
-        double armor = 0, tough = 0;
-        for (var item : new net.minecraft.world.item.Item[]{ModItems.WOODEN_HELMET.get(), ModItems.WOODEN_CHESTPLATE.get(),
-                ModItems.WOODEN_LEGGINGS.get(), ModItems.WOODEN_BOOTS.get()})
-            for (var e : new ItemStack(item).getAttributeModifiers().modifiers()) {
-                if (e.attribute().is(Attributes.ARMOR)) armor += e.modifier().amount();
-                if (e.attribute().is(Attributes.ARMOR_TOUGHNESS)) tough += e.modifier().amount();
-            }
-        check(h, armor == 6.0, "armour 6, was " + armor);
-        check(h, tough == 0.0, "no toughness");
+        double w = armor(ModItems.WOODEN_HELMET.get(), ModItems.WOODEN_CHESTPLATE.get(), ModItems.WOODEN_LEGGINGS.get(), ModItems.WOODEN_BOOTS.get());
+        double r = armor(ModItems.REINFORCED_WOODEN_HELMET.get(), ModItems.REINFORCED_WOODEN_CHESTPLATE.get(), ModItems.REINFORCED_WOODEN_LEGGINGS.get(),
+                ModItems.REINFORCED_WOODEN_BOOTS.get());
+        check(h, w == 4.0, "wooden 4, was " + w);
+        check(h, r == 6.0, "reinforced 6, was " + r);
         h.succeed();
     }
 
-    /** A2: durability 44/64/60/52 (below leather's 55/80/75/65); shield 120. */
+    private static int max(net.neoforged.neoforge.registries.DeferredItem<?> i) { return new ItemStack(i.get()).getMaxDamage(); }
+
+    /** A2: durability: Wooden 33/48/45/39, shield 60; Reinforced 44/64/60/52, shield 120 (leather 55/80/75/65). */
     @GameTest(template = EMPTY)
     public static void durability(GameTestHelper h) {
-        check(h, new ItemStack(ModItems.WOODEN_HELMET.get()).getMaxDamage() == 44, "helmet 44");
-        check(h, new ItemStack(ModItems.WOODEN_CHESTPLATE.get()).getMaxDamage() == 64, "chestplate 64");
-        check(h, new ItemStack(ModItems.WOODEN_LEGGINGS.get()).getMaxDamage() == 60, "leggings 60");
-        check(h, new ItemStack(ModItems.WOODEN_BOOTS.get()).getMaxDamage() == 52, "boots 52");
-        check(h, new ItemStack(ModItems.WOODEN_SHIELD.get()).getMaxDamage() == 120, "shield 120");
+        check(h, max(ModItems.WOODEN_HELMET) == 33 && max(ModItems.WOODEN_CHESTPLATE) == 48 && max(ModItems.WOODEN_LEGGINGS) == 45
+                && max(ModItems.WOODEN_BOOTS) == 39, "wooden durability");
+        check(h, max(ModItems.REINFORCED_WOODEN_HELMET) == 44 && max(ModItems.REINFORCED_WOODEN_CHESTPLATE) == 64
+                && max(ModItems.REINFORCED_WOODEN_LEGGINGS) == 60 && max(ModItems.REINFORCED_WOODEN_BOOTS) == 52, "reinforced durability");
+        check(h, max(ModItems.WOODEN_SHIELD) == 60 && max(ModItems.REINFORCED_WOODEN_SHIELD) == 120, "shield durability");
         h.succeed();
     }
 
@@ -76,12 +81,12 @@ public final class WoodArmorTests {
         h.succeed();
     }
 
-    /** A5: all five recipes are loaded. */
+    /** A5: all ten recipes are loaded. */
     @GameTest(template = EMPTY)
     public static void recipes(GameTestHelper h) {
         var rm = h.getLevel().getServer().getRecipeManager();
-        for (String r : new String[]{"wooden_helmet", "wooden_chestplate", "wooden_leggings", "wooden_boots", "wooden_shield"})
-            check(h, rm.byKey(ResourceLocation.fromNamespaceAndPath(CubicDreamsArmory.MOD_ID, r)).isPresent(), "recipe " + r);
+        for (var item : ModItems.ALL)
+            check(h, rm.byKey(item.getId()).isPresent(), "recipe " + item.getId());
         h.succeed();
     }
 
@@ -90,7 +95,11 @@ public final class WoodArmorTests {
     public static void tags(GameTestHelper h) {
         check(h, new ItemStack(ModItems.WOODEN_HELMET.get()).is(ItemTags.HEAD_ARMOR), "head_armor");
         check(h, new ItemStack(ModItems.WOODEN_BOOTS.get()).is(ItemTags.FOOT_ARMOR), "foot_armor");
-        check(h, new ItemStack(ModItems.WOODEN_SHIELD.get()).is(net.neoforged.neoforge.common.Tags.Items.TOOLS_SHIELD), "c:tools/shield");
+        for (var sh : ModItems.SHIELDS) {
+            check(h, new ItemStack(sh.get()).is(net.neoforged.neoforge.common.Tags.Items.TOOLS_SHIELD), "c:tools/shield");
+            check(h, new ItemStack(sh.get()).canPerformAction(ItemAbilities.SHIELD_BLOCK), "blocks");
+        }
+        check(h, new ItemStack(ModItems.REINFORCED_WOODEN_LEGGINGS.get()).is(ItemTags.LEG_ARMOR), "leg_armor");
         h.succeed();
     }
 }

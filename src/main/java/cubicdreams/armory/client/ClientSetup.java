@@ -9,13 +9,13 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
-/** Client only: the "blocking" model switch, so the wooden shield is raised while blocking (vanilla registers this only for its own shield). */
+/** Client only: the "blocking" model switch, so our shields are raised while blocking (vanilla registers this only for its own shield). */
 @EventBusSubscriber(modid = CubicDreamsArmory.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ClientSetup {
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> ItemProperties.register(ModItems.WOODEN_SHIELD.get(), ResourceLocation.withDefaultNamespace("blocking"),
-                (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F));
+        event.enqueueWork(() -> ModItems.SHIELDS.forEach(shield -> ItemProperties.register(shield.get(), ResourceLocation.withDefaultNamespace("blocking"),
+                (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F)));
     }
 
     private ClientSetup() {}
