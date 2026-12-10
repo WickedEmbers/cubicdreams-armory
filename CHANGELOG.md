@@ -1,0 +1,4 @@
+# CubicDreams - Armory: changelog
+
+- **0.1.0 (2026-12-10):** first version: wood armour (9 armour points in total, durability multiplier 4, enchantability 15, repaired with planks) and a wooden shield (vanilla shield behaviour, 120 durability). Defaults: one generic wood look rather than one per wood type, recipes from any log plus string, and no optional fuel or fire behaviour. The shield is a JSON item model with the vanilla shield's shape and display positions, plus a client-side `blocking` property (vanilla registers that only for its own shield). The vanilla shield renderer with banner support was rejected as more work for no gain on a wooden shield. 6 automated tests pass on a headless NeoForge 21.1.266 server. Visuals (armour on the player, shield model) are not yet checked in-game.
+
