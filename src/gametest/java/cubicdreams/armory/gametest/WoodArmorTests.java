@@ -93,4 +93,12 @@ public final class WoodArmorTests {
         check(h, new ItemStack(ModItems.WOODEN_SHIELD.get()).is(Tags.Items.TOOLS_SHIELD), "c:tools/shield");
         h.succeed();
     }
+
+    /** 0.5.2: the wood set burns in a furnace (300 ticks each, like a log). */
+    @GameTest(template = EMPTY)
+    public static void burnsAsFuel(GameTestHelper h) {
+        for (var item : java.util.List.of(ModItems.WOODEN_HELMET.get(), ModItems.WOODEN_CHESTPLATE.get(), ModItems.WOODEN_LEGGINGS.get(), ModItems.WOODEN_BOOTS.get(), ModItems.WOODEN_SHIELD.get()))
+            check(h, new ItemStack(item).getBurnTime(net.minecraft.world.item.crafting.RecipeType.SMELTING) == 300, item + " burns 300");
+        h.succeed();
+    }
 }

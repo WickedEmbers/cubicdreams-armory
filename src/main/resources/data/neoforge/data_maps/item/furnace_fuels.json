@@ -1,0 +1,9 @@
+{
+  "values": {
+    "cubicdreams_armory:wooden_helmet": { "burn_time": 300 },
+    "cubicdreams_armory:wooden_chestplate": { "burn_time": 300 },
+    "cubicdreams_armory:wooden_leggings": { "burn_time": 300 },
+    "cubicdreams_armory:wooden_boots": { "burn_time": 300 },
+    "cubicdreams_armory:wooden_shield": { "burn_time": 300 }
+  }
+}
