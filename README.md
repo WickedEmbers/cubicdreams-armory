@@ -2,12 +2,14 @@
 
 *A small dream from the CubicDreams collection, by WickedEmbers. Made with AI tools, for fun, and free for the community.*
 
-Version 0.5.2 · 2026-12-11 · Minecraft 1.21.1 · NeoForge 21.1.266
+Version 0.6.0 · 2026-12-17 · Minecraft 1.21.1 · NeoForge 21.1.266
 
 ## Purpose
 A NeoForge mod with armour and shields that fill the gaps other mods leave. It is standalone. All art is original (drawn by `tools/make_textures.py`, no emblems or designs from other games). It has no sound files and only uses Minecraft's own sounds by name.
 
 It adds **wood armour**: a cheap day-one set made from logs, with a rough, jagged bark look. It's as protective as leather but wears out sooner. A matching **Wooden Shield** goes with it.
+
+Since 0.6.0 it also adds **bone armour** (a step up from leather, made from bones) and a **ghillie suit** (leafy, nearly useless as armour, but mobs barely notice you in it).
 
 ## How it works
 Everything follows the normal vanilla rules for armour and shields; only the numbers differ.
@@ -30,6 +32,17 @@ Everything follows the normal vanilla rules for armour and shields; only the num
 - Equip sound: Minecraft's leather armour sound. Found in the creative "Combat" tab.
 - Tags: `minecraft:head_armor` / `chest_armor` / `leg_armor` / `foot_armor`, `c:armors`, `c:tools/shield`.
 
+### Bone armour and ghillie suit (0.6.0)
+| Item | Armour | Durability | Recipe (B = bone, L = any leaves, S = stick) |
+|---|---|---|---|
+| Bone Helmet / Chestplate / Leggings / Boots | 2 / 4 / 3 / 1 = **10** (leather 7, chainmail 12) | 55 / 80 / 75 / 65 (same as leather) | normal armour shapes in bones; 24 bones per set |
+| Ghillie Hood / Tunic / Leggings / Boots | 1 each = **4** | 48 each | hood `LLL`/`LSL`, tunic `LSL`/`LLL`/`LLL`, leggings `LLL`/`LSL`/`L L`, boots `LSL`/`L L` |
+
+- **Ghillie hiding:** mobs notice you only within (their follow range × your visibility). Each ghillie piece cuts visibility by 20% (1–3 pieces: 0.8 / 0.6 / 0.4); the full set cuts it by 90% (0.1). It stacks with sneaking (×0.8) and mob heads (×0.5). A zombie (follow range 35) then spots you at 3.5 blocks instead of 35; skeletons, spiders and creepers (16) at the game's minimum of 2 blocks.
+- **Ghillie limits:** it only stops mobs *starting* to target you. A mob that already chases you keeps chasing within its normal range, so hide before they see you. Mobs with their own targeting code (some modded mobs; endermen when you look at them) may ignore it. It does nothing for sound: ordinary mobs don't hear, and sneaking already hides you from the Warden and sculk sensors.
+- **Normal rules** for both sets: enchantability 15, all enchantments, anvil repair with bones (`c:bones`) or any leaves (`minecraft:leaves`). Equip sounds: turtle shell (bone), leather (ghillie). Neither burns as fuel. No recipe clashes in the ATM10 8.6 recipe scan.
+- **Looks:** bone: pale plates with dark seams and cracks; ghillie: leaf litter with twigs and a ragged, tufted fringe; both leave the face open.
+
 ## Dependencies and environment
 - Minecraft **1.21.1**, NeoForge **21.1.266** (same as ATM10 8.6). Later 21.1.x versions should work; not tested. No other dependencies.
 - To build: Java **21** (built with OpenJDK 21.0.13), Gradle **9.2.1** (downloaded by `gradlew`), ModDevGradle **2.0.149**, Parchment mappings **2024.11.17**. Python **3** with Pillow (built with Pillow 13.0.0) only to redraw textures.
@@ -39,7 +52,7 @@ Everything follows the normal vanilla rules for armour and shields; only the num
 **Install (test instance only):**
 1. Close the game.
 2. Remove any older `cubicdreams_armory-*.jar` from the `mods` folder of a separate test instance.
-3. Copy `cubicdreams_armory-1.21.1-0.5.2.jar` into that `mods` folder.
+3. Copy `cubicdreams_armory-1.21.1-0.6.0.jar` into that `mods` folder.
 4. Start the game, and use a test world.
 
 **Undo:** delete the jar from the `mods` folder. The wood armour and shield disappear from that test world. Nothing else changes: the mod writes no config files.
@@ -48,9 +61,9 @@ Everything follows the normal vanilla rules for armour and shields; only the num
 ```
 git clone https://github.com/WickedEmbers/cubicdreams-armory && cd cubicdreams-armory
 ./gradlew build              # jar appears in build/libs/
-./gradlew runGameTestServer  # 7 automated tests on a headless server
+./gradlew runGameTestServer  # 14 automated tests on a headless server
 python3 tools/make_textures.py src/main/resources/assets/cubicdreams_armory/textures            # optional: redraw textures
-python3 tools/make_mockup.py src/main/resources/assets/cubicdreams_armory/textures preview.png  # optional: preview sheet
+python3 tools/make_mockup.py src/main/resources/assets/cubicdreams_armory/textures preview.png [wood|bone|ghillie]  # optional: preview sheet
 ```
 The first build downloads about 1 GB (Minecraft, NeoForge) into `~/.gradle`. Delete `~/.gradle/caches` afterwards if you want it gone. Test runs create a `run/` folder in the project; delete it when done.
 
@@ -62,8 +75,11 @@ The first build downloads about 1 GB (Minecraft, NeoForge) into `~/.gradle`. Del
 4. **Looks:** the armour on your character (F5) and the item icons. **The shield is the main thing to check:** in the inventory, in your off-hand, while blocking (right-click), and in third person (F5). Its 3D model can't be checked by the automated tests. Its ragged outline uses transparent pixels, which should show as see-through.
 5. Block a zombie with the shield: no damage, and the shield loses about 4 durability per hit.
 6. Repair a damaged chestplate with logs on an anvil; enchant a piece at an enchanting table.
+7. **Bone armour (0.6.0):** craft all 4 from bones; a full set shows 5 chestplates (10 points). Check the look on your character (F5).
+8. **Ghillie suit (0.6.0):** craft all 4 (try a modded leaf). Check the look (F5): leafy, with ragged edges. Hiding test at night in Survival: with no suit, walk towards a zombie and note where it turns to you; then wear the full suit, stand still or sneak, and see that it only reacts within about 3 blocks. Then try 1–3 pieces. A mob that already chases you will keep chasing; that's expected.
 
 ## Changelog
+- **0.6.0 (2026-12-17):** two new sets, designed on paper first. **Bone armour:** 2/4/3/1 = 10 armour, between leather and chainmail (meant to be better than leather), leather durability 55/80/75/65, normal shapes in bones, repaired with bones, turtle equip sound. **Ghillie suit:** 1 armour per piece, 48 durability, recipes of leaves with a stick in the gap; hides you from mobs: 20% per piece and 90% for the full set, through NeoForge's `LivingVisibilityEvent` (new class `GhillieVisibility`). Leafy, ragged textures; `make_textures.py` now draws all three sets (wood output unchanged, checked by checksum) and `make_mockup.py` takes the set name. Rejected: a brittle copper/iron set (still costs iron; Everything Is Copper already has copper armour), ghillie "sound" reduction (ordinary mobs don't hear), 3D leaf tufts (needs a custom armour model), a lantern helmet (needs a dynamic-lights mod; shelved). Wood items unchanged. 14 automated tests pass (7 new: stats, repair, visibility per piece, a zombie missing a hidden target at 4 blocks, recipes, tags).
 - **0.5.2 (2026-12-11):** small polish after a review. The wood armour pieces and the Wooden Shield burn in a furnace for 300 ticks each, like a log (NeoForge data map `neoforge:furnace_fuels`). No stat, recipe or ID changes. 7 automated tests pass (new: fuel check).
 - **0.5.1 (2026-12-11):** fix from an in-game test: the shield showed a brown rectangular frame around its ragged outline. Cause: the plate was one 12×22 box, and the box's solid side faces drew a rectangle around the see-through corners. The plate is now 10 boxes that follow the texture's silhouette (generated by the new `tools/make_shield_model.py`), so its 3D edges follow the bark outline. Rejected: dropping the side faces (paper-thin from the side), a flat 2D item (no proper blocking pose). Nothing else changed; item IDs, stats and recipes are the same as 0.5.0. 6 automated tests pass.
 - **0.5.0 (2026-12-10):** redesign, designed on paper first, replacing the quick builds 0.1.0–0.4.0. One set only (the light/planks tier was dropped). Name "Wood" like the vanilla sets (Wooden Helmet and so on; Barkwood, Woodbark, Bark, Log, Light/Heavy Wood rejected). Jagged bark look. Armour like leather (7) with 48 durability per piece; Wooden Shield with 84 durability (1/4 of vanilla), recipe 8 logs around 1 plank. Normal rules for everything: enchanting including Unbreaking and Mending, repair with logs (armour) and planks (shield), vanilla shield wear. Rejected: partial blocking (players would find it unfair), a "1 durability per block" shield rule (it would outlast vanilla shields against big hits), blocking Unbreaking/Mending and anvil repair (no special rules, to keep it predictable). Item IDs reset to `wooden_*` and the armour material to `wood`; items from 0.4.0 test worlds disappear. 6 automated tests pass.
@@ -73,6 +89,7 @@ The first build downloads about 1 GB (Minecraft, NeoForge) into `~/.gradle`. Del
 - **0.1.0 (2026-12-10):** first version: wood armour (9 armour points in total, durability multiplier 4, enchantability 15, repaired with planks) and a wooden shield (vanilla shield behaviour, 120 durability). Defaults: one generic wood look rather than one per wood type, recipes from any log plus string, and no optional fuel or fire behaviour. The shield is a JSON item model with the vanilla shield's shape and display positions, plus a client-side `blocking` property (vanilla registers that only for its own shield). The vanilla shield renderer with banner support was rejected as more work for no gain on a wooden shield. 6 automated tests pass on a headless NeoForge 21.1.266 server. Visuals (armour on the player, shield model) are not yet checked in-game.
 
 ## Technical notes
+- 0.6.0: `ModItems` also holds materials `bone` and `ghillie`; `GhillieVisibility` (game event bus) multiplies `LivingVisibilityEvent` by 0.8/0.6/0.4/0.1 for 1–4 worn ghillie pieces (checked in NeoForge 21.1.266: `LivingEntity#getVisibilityPercent` → `CommonHooks.getEntityVisibilityMultiplier`; `TargetingConditions` uses max(range × visibility, 2); `TargetGoal#canContinueToUse` ignores visibility). Worn textures `bone_layer_*.png`, `ghillie_layer_*.png`. Tests in `BoneGhillieTests`.
 - Built against: Minecraft 1.21.1, NeoForge 21.1.266, ModDevGradle 2.0.149, Parchment 2024.11.17, Gradle 9.2.1, Java 21.
 - Code: `src/main/java/cubicdreams/armory/` — `CubicDreamsArmory` (mod class, creative tab), `ModItems` (armour material `cubicdreams_armory:wood` in the ARMOR_MATERIAL registry; items), `client/ClientSetup` (the `minecraft:blocking` item property for our shields; vanilla registers it only for its own shield).
 - Worn armour textures: `assets/cubicdreams_armory/textures/models/armor/wood_layer_1.png` / `_layer_2.png` (64×32, standard humanoid box UV layout, painted by `tools/make_textures.py`; jagged edges are transparent pixels on the last row of each piece).
