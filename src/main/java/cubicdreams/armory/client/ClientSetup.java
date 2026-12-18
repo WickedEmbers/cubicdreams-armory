@@ -10,7 +10,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
 /** Client only: the "blocking" model switch, so our shields are raised while blocking (vanilla registers this only for its own shield). */
-@EventBusSubscriber(modid = CubicDreamsArmory.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = CubicDreamsArmory.MOD_ID, value = Dist.CLIENT)   // mod bus picked automatically (FMLClientSetupEvent is a mod-bus event)
 public final class ClientSetup {
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {

@@ -14,13 +14,17 @@ import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.GameType;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.List;
 
-/** 0.6.0 tests (B1 to B7) for the bone armour and ghillie suit. */
+/** 0.6.0 tests (B1 to B7) and 0.6.1 tests (B8 to B11) for the bone armour and ghillie suit. */
 @GameTestHolder(CubicDreamsArmory.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class BoneGhillieTests {
@@ -74,7 +78,7 @@ public final class BoneGhillieTests {
     /** B4: visibility multiplier: 1, 0.8, 0.6, 0.4, then 0.1 for the full set; times 0.8 when sneaking is vanilla's. */
     @GameTest(template = EMPTY)
     public static void visibilityPerPiece(GameTestHelper h) {
-        var wearer = h.spawnWithNoFreeWill(EntityType.VILLAGER, new BlockPos(2, 1, 2));
+        var wearer = h.makeMockPlayer(GameType.SURVIVAL);
         double[] want = {1.0, 0.8, 0.6, 0.4, 0.1};
         for (int n = 0; n <= 4; n++) {
             for (int s = 0; s < 4; s++) wearer.setItemSlot(SLOTS[s], s < n ? new ItemStack(GHILLIE_SET.get(s)) : ItemStack.EMPTY);
@@ -90,7 +94,9 @@ public final class BoneGhillieTests {
     @GameTest(template = EMPTY)
     public static void zombieMissesHiddenTarget(GameTestHelper h) {
         var zombie = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(0, 1, 2));
-        var target = h.spawnWithNoFreeWill(EntityType.VILLAGER, new BlockPos(4, 1, 2));
+        var target = h.makeMockPlayer(GameType.SURVIVAL);
+        var pos = h.absoluteVec(new net.minecraft.world.phys.Vec3(4.5, 1, 2.5));
+        target.moveTo(pos.x, pos.y, pos.z);
         var spot = TargetingConditions.forCombat().range(35.0);
         check(h, spot.test(zombie, target), "spotted without the suit");
         for (int s = 0; s < 4; s++) target.setItemSlot(SLOTS[s], new ItemStack(GHILLIE_SET.get(s)));
@@ -115,6 +121,48 @@ public final class BoneGhillieTests {
         for (int i = 0; i < 4; i++) {
             check(h, new ItemStack(BONE_SET.get(i)).is(slotTags.get(i)) && new ItemStack(GHILLIE_SET.get(i)).is(slotTags.get(i)), "slot tag " + slotTags.get(i));
             check(h, new ItemStack(BONE_SET.get(i)).is(Tags.Items.ARMORS) && new ItemStack(GHILLIE_SET.get(i)).is(Tags.Items.ARMORS), "c:armors");
+        }
+        h.succeed();
+    }
+
+    /** B8 (0.6.1): only players are hidden; a mob that picked up a full ghillie suit stays visible. */
+    @GameTest(template = EMPTY)
+    public static void mobsAreNotHidden(GameTestHelper h) {
+        var zombie = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 1, 2));
+        for (int s = 0; s < 4; s++) zombie.setItemSlot(SLOTS[s], new ItemStack(GHILLIE_SET.get(s)));
+        check(h, GhillieVisibility.piecesWorn(zombie) == 4, "zombie wears 4 pieces");
+        check(h, zombie.getVisibilityPercent(null) == 1.0, "zombie not hidden, was " + zombie.getVisibilityPercent(null));
+        h.succeed();
+    }
+
+    /** B9 (0.6.1): the full suit stacks with sneaking: 0.1 x 0.8 = 0.08. */
+    @GameTest(template = EMPTY)
+    public static void stacksWithSneaking(GameTestHelper h) {
+        var p = h.makeMockPlayer(GameType.SURVIVAL);
+        for (int s = 0; s < 4; s++) p.setItemSlot(SLOTS[s], new ItemStack(GHILLIE_SET.get(s)));
+        p.setShiftKeyDown(true);
+        check(h, Math.abs(p.getVisibilityPercent(null) - 0.08) < 1e-9, "sneaking in full suit 0.08, was " + p.getVisibilityPercent(null));
+        h.succeed();
+    }
+
+    /** B10 (0.6.1): normal enchanting rules for both new sets, including Unbreaking and Mending. */
+    @GameTest(template = EMPTY)
+    public static void newSetsEnchantable(GameTestHelper h) {
+        var reg = h.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT);
+        for (Item item : List.of(ModItems.BONE_CHESTPLATE.get(), ModItems.GHILLIE_TUNIC.get()))
+            for (var k : List.of(Enchantments.PROTECTION, Enchantments.UNBREAKING, Enchantments.MENDING))
+                check(h, reg.getHolderOrThrow(k).value().canEnchant(new ItemStack(item)), item + " takes " + k.location());
+        check(h, reg.getHolderOrThrow(Enchantments.FEATHER_FALLING).value().canEnchant(new ItemStack(ModItems.GHILLIE_BOOTS.get())), "feather falling on ghillie boots");
+        h.succeed();
+    }
+
+    /** B11 (0.6.1): every recipe has a recipe-book unlock advancement (unlocked by holding the material). */
+    @GameTest(template = EMPTY)
+    public static void recipeUnlocks(GameTestHelper h) {
+        var adv = h.getLevel().getServer().getAdvancements();
+        for (var item : ModItems.ALL) {
+            var id = ResourceLocation.fromNamespaceAndPath(CubicDreamsArmory.MOD_ID, "recipes/combat/" + item.getId().getPath());
+            check(h, adv.get(id) != null, "unlock advancement " + id);
         }
         h.succeed();
     }

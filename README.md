@@ -2,7 +2,7 @@
 
 *A small dream from the CubicDreams collection, by WickedEmbers. Made with AI tools, for fun, and free for the community.*
 
-Version 0.6.0 · 2026-12-17 · Minecraft 1.21.1 · NeoForge 21.1.266
+Version 0.6.1 · 2026-12-18 · Minecraft 1.21.1 · NeoForge 21.1.266
 
 ## Purpose
 A NeoForge mod with armour and shields that fill the gaps other mods leave. It is standalone. All art is original (drawn by `tools/make_textures.py`, no emblems or designs from other games). It has no sound files and only uses Minecraft's own sounds by name.
@@ -39,7 +39,8 @@ Everything follows the normal vanilla rules for armour and shields; only the num
 | Ghillie Hood / Tunic / Leggings / Boots | 1 each = **4** | 48 each | hood `LLL`/`LSL`, tunic `LSL`/`LLL`/`LLL`, leggings `LLL`/`LSL`/`L L`, boots `LSL`/`L L` |
 
 - **Ghillie hiding:** mobs notice you only within (their follow range × your visibility). Each ghillie piece cuts visibility by 20% (1–3 pieces: 0.8 / 0.6 / 0.4); the full set cuts it by 90% (0.1). It stacks with sneaking (×0.8) and mob heads (×0.5). A zombie (follow range 35) then spots you at 3.5 blocks instead of 35; skeletons, spiders and creepers (16) at the game's minimum of 2 blocks.
-- **Ghillie limits:** it only stops mobs *starting* to target you. A mob that already chases you keeps chasing within its normal range, so hide before they see you. Mobs with their own targeting code (some modded mobs; endermen when you look at them) may ignore it. It does nothing for sound: ordinary mobs don't hear, and sneaking already hides you from the Warden and sculk sensors.
+- **Ghillie limits:** it only hides players (a zombie that picks up ghillie pieces stays visible). It only stops mobs *starting* to target you. A mob that already chases you keeps chasing within its normal range, so hide before they see you. Mobs with their own targeting code (some modded mobs; endermen when you look at them) may ignore it. It does nothing for sound: ordinary mobs don't hear, and sneaking already hides you from the Warden and sculk sensors.
+- **Recipe book (0.6.1):** every recipe unlocks in the vanilla recipe book once you hold its material (logs, bones or leaves), like vanilla armour.
 - **Normal rules** for both sets: enchantability 15, all enchantments, anvil repair with bones (`c:bones`) or any leaves (`minecraft:leaves`). Equip sounds: turtle shell (bone), leather (ghillie). Neither burns as fuel. No recipe clashes in the ATM10 8.6 recipe scan.
 - **Looks:** bone: pale plates with dark seams and cracks; ghillie: leaf litter with twigs and a ragged, tufted fringe; both leave the face open.
 
@@ -52,7 +53,7 @@ Everything follows the normal vanilla rules for armour and shields; only the num
 **Install (test instance only):**
 1. Close the game.
 2. Remove any older `cubicdreams_armory-*.jar` from the `mods` folder of a separate test instance.
-3. Copy `cubicdreams_armory-1.21.1-0.6.0.jar` into that `mods` folder.
+3. Copy `cubicdreams_armory-1.21.1-0.6.1.jar` into that `mods` folder.
 4. Start the game, and use a test world.
 
 **Undo:** delete the jar from the `mods` folder. The wood armour and shield disappear from that test world. Nothing else changes: the mod writes no config files.
@@ -61,7 +62,7 @@ Everything follows the normal vanilla rules for armour and shields; only the num
 ```
 git clone https://github.com/WickedEmbers/cubicdreams-armory && cd cubicdreams-armory
 ./gradlew build              # jar appears in build/libs/
-./gradlew runGameTestServer  # 14 automated tests on a headless server
+./gradlew runGameTestServer  # 18 automated tests on a headless server
 python3 tools/make_textures.py src/main/resources/assets/cubicdreams_armory/textures            # optional: redraw textures
 python3 tools/make_mockup.py src/main/resources/assets/cubicdreams_armory/textures preview.png [wood|bone|ghillie]  # optional: preview sheet
 ```
@@ -77,8 +78,10 @@ The first build downloads about 1 GB (Minecraft, NeoForge) into `~/.gradle`. Del
 6. Repair a damaged chestplate with logs on an anvil; enchant a piece at an enchanting table.
 7. **Bone armour (0.6.0):** craft all 4 from bones; a full set shows 5 chestplates (10 points). Check the look on your character (F5).
 8. **Ghillie suit (0.6.0):** craft all 4 (try a modded leaf). Check the look (F5): leafy, with ragged edges. Hiding test at night in Survival: with no suit, walk towards a zombie and note where it turns to you; then wear the full suit, stand still or sneak, and see that it only reacts within about 3 blocks. Then try 1–3 pieces. A mob that already chases you will keep chasing; that's expected.
+9. **Recipe book (0.6.1):** in a new test world, pick up a log, a bone and some leaves; the matching recipes appear in the recipe book.
 
 ## Changelog
+- **0.6.1 (2026-12-18):** wrap-up review before playtesting. The ghillie suit now hides **players only**; before, a mob that picked up ghillie pieces was hidden too (for example from iron golems), which was never intended. Every recipe (all 13) now unlocks in the vanilla recipe book when you hold its material, through recipe advancements, like vanilla armour. Removed the deprecated `bus = MOD` from `ClientSetup` (NeoForge picks the mod bus by itself; checked in FancyModLoader 4.0.45), so the build has no warnings. Tests 14 → 18 (new: mobs are not hidden, stacks with sneaking 0.1 × 0.8 = 0.08, enchanting on the new sets, recipe unlocks); the visibility tests now use a mock player. No stat, recipe, texture or ID changes. Rejected: a world-wide config file (the mod still writes none), hiding already-chasing mobs (known limit), testing inside the full ATM10 pack here (covered by an in-game test instead).
 - **0.6.0 (2026-12-17):** two new sets, designed on paper first. **Bone armour:** 2/4/3/1 = 10 armour, between leather and chainmail (meant to be better than leather), leather durability 55/80/75/65, normal shapes in bones, repaired with bones, turtle equip sound. **Ghillie suit:** 1 armour per piece, 48 durability, recipes of leaves with a stick in the gap; hides you from mobs: 20% per piece and 90% for the full set, through NeoForge's `LivingVisibilityEvent` (new class `GhillieVisibility`). Leafy, ragged textures; `make_textures.py` now draws all three sets (wood output unchanged, checked by checksum) and `make_mockup.py` takes the set name. Rejected: a brittle copper/iron set (still costs iron; Everything Is Copper already has copper armour), ghillie "sound" reduction (ordinary mobs don't hear), 3D leaf tufts (needs a custom armour model), a lantern helmet (needs a dynamic-lights mod; shelved). Wood items unchanged. 14 automated tests pass (7 new: stats, repair, visibility per piece, a zombie missing a hidden target at 4 blocks, recipes, tags).
 - **0.5.2 (2026-12-11):** small polish after a review. The wood armour pieces and the Wooden Shield burn in a furnace for 300 ticks each, like a log (NeoForge data map `neoforge:furnace_fuels`). No stat, recipe or ID changes. 7 automated tests pass (new: fuel check).
 - **0.5.1 (2026-12-11):** fix from an in-game test: the shield showed a brown rectangular frame around its ragged outline. Cause: the plate was one 12×22 box, and the box's solid side faces drew a rectangle around the see-through corners. The plate is now 10 boxes that follow the texture's silhouette (generated by the new `tools/make_shield_model.py`), so its 3D edges follow the bark outline. Rejected: dropping the side faces (paper-thin from the side), a flat 2D item (no proper blocking pose). Nothing else changed; item IDs, stats and recipes are the same as 0.5.0. 6 automated tests pass.
@@ -89,6 +92,7 @@ The first build downloads about 1 GB (Minecraft, NeoForge) into `~/.gradle`. Del
 - **0.1.0 (2026-12-10):** first version: wood armour (9 armour points in total, durability multiplier 4, enchantability 15, repaired with planks) and a wooden shield (vanilla shield behaviour, 120 durability). Defaults: one generic wood look rather than one per wood type, recipes from any log plus string, and no optional fuel or fire behaviour. The shield is a JSON item model with the vanilla shield's shape and display positions, plus a client-side `blocking` property (vanilla registers that only for its own shield). The vanilla shield renderer with banner support was rejected as more work for no gain on a wooden shield. 6 automated tests pass on a headless NeoForge 21.1.266 server. Visuals (armour on the player, shield model) are not yet checked in-game.
 
 ## Technical notes
+- 0.6.1: `GhillieVisibility` returns early unless the entity is a `Player`. Recipe unlocks: `data/cubicdreams_armory/advancement/recipes/combat/<item>.json` (trigger `inventory_changed` on the material tag). Tests B8–B11.
 - 0.6.0: `ModItems` also holds materials `bone` and `ghillie`; `GhillieVisibility` (game event bus) multiplies `LivingVisibilityEvent` by 0.8/0.6/0.4/0.1 for 1–4 worn ghillie pieces (checked in NeoForge 21.1.266: `LivingEntity#getVisibilityPercent` → `CommonHooks.getEntityVisibilityMultiplier`; `TargetingConditions` uses max(range × visibility, 2); `TargetGoal#canContinueToUse` ignores visibility). Worn textures `bone_layer_*.png`, `ghillie_layer_*.png`. Tests in `BoneGhillieTests`.
 - Built against: Minecraft 1.21.1, NeoForge 21.1.266, ModDevGradle 2.0.149, Parchment 2024.11.17, Gradle 9.2.1, Java 21.
 - Code: `src/main/java/cubicdreams/armory/` — `CubicDreamsArmory` (mod class, creative tab), `ModItems` (armour material `cubicdreams_armory:wood` in the ARMOR_MATERIAL registry; items), `client/ClientSetup` (the `minecraft:blocking` item property for our shields; vanilla registers it only for its own shield).
