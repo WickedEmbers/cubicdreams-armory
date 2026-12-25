@@ -21,6 +21,7 @@ jobs:
         env:
           TOKEN: ${{ github.token }}
           LAST: ${{ inputs.last }}
+          PUBLIC: "yes"
         run: |
           set -eu
           git clone -q --depth 1 --branch release-files "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" files

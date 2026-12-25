@@ -121,11 +121,14 @@ def box_faces(u, v, w, hh, d):
 def paint(img, u, v, w, hh, d, rows=None, faces=None, twine=(), jag_bottom=True, pat=None, edge=None, holes=0):
     """Pattern (default bark) over a box's UV area. rows=(first, last) limits the side rows; the last row gets jagged (every other pixel
     left open) in the colour edge (default bark furrow). holes: on side faces, about 1 in `holes` pixels of the last 3 rows is left open
-    as well, for a ragged, tufted fringe (ghillie suit)."""
+    as well, for a ragged, tufted fringe (ghillie suit).
+    The lids of the box are only drawn where the side rows reach them, or they would float in the air as loose plates: the top when the
+    rows start at 0, the bottom only when asked for with faces=("bottom",), for the soles of the boots."""
     pat = pat or bark
     edge = edge or BARK[0]
     for face, x0, y0, fw, fh in box_faces(u, v, w, hh, d):
         if faces and face not in faces: continue
+        if not faces and (face == "bottom" or face == "top" and rows and rows[0] > 0): continue
         side = face not in ("top", "bottom")
         first, last = rows if (side and rows) else (0, fh - 1)
         for yy in range(fh):

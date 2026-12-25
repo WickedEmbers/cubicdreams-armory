@@ -1,5 +1,7 @@
 # CubicDreams - Armory
 
+<img src="docs/images/logo.png" alt="Logo of Armory" width="160">
+
 *A small dream from the CubicDreams collection, by WickedEmbers. Made with AI tools, for fun, and free for the community.*
 
 Three sets of early armour for Minecraft 1.21.1 (NeoForge), and a shield to go with the first one. Small, simple, and made to fill the gap before your first iron.
@@ -10,18 +12,28 @@ Three sets of early armour for Minecraft 1.21.1 (NeoForge), and a shield to go w
 |---|---|---|---|
 | **Wood**, with a Wooden Shield | 7, like leather | logs | Your very first day. It wears out quickly. |
 | **Bone** | 10, between leather and chainmail | bones | A step up from leather, without cows. |
-| **Ghillie suit** | 4 | leaves and sticks | Hiding. Monsters barely notice you in the full suit. |
+| **Ghillie suit** | 4 | leaves and sticks | Hiding. Mobs barely notice you in the full suit. |
 
 - Any log, plank or leaf works, also from other mods.
 - Enchanting and repairing follow Minecraft's normal rules.
-- The ghillie suit only helps *before* a monster has seen you. Once it's chasing you, run.
+- The ghillie suit only helps *before* a mob has seen you. Once it's chasing you, run.
 - There are no settings to learn. The recipes show up in the recipe book, and in JEI or EMI if you have one of them.
 
 The full numbers, recipes and rules are in the [guide](GUIDE.md).
 
+## Pictures
+
+![Wood, bone and ghillie armour next to each other](docs/images/three-sets.png)
+
+*Wood with its shield, bone, and the ghillie suit.*
+
+![A player in a ghillie suit, a few blocks from a zombie that looks the other way](docs/images/hiding.png)
+
+*In the full suit, a zombie notices you at 3.5 blocks instead of 35.*
+
 ## Install
 
-1. You need Minecraft 1.21.1 with NeoForge 21.1.266 or a newer 21.1 version.
+1. You need Minecraft 1.21.1 with NeoForge 21.1.1 or a newer 21.1 version.
 2. Download the newest file from [Releases](https://github.com/WickedEmbers/cubicdreams-armory/releases/latest) and put it in your `mods` folder.
 3. On a server, the server and every player need the same version.
 

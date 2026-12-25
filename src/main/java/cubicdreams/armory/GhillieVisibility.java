@@ -27,7 +27,8 @@ public final class GhillieVisibility {
         return n;
     }
 
-    public static double multiplier(LivingEntity entity) { return MULTIPLIER[piecesWorn(entity)]; }
+    /** How much harder to spot you are with this many pieces, in percent (for the tooltip). */
+    public static int hiddenPercent(int pieces) { return (int) Math.round(100 * (1 - MULTIPLIER[pieces])); }
 
     @SubscribeEvent
     static void onVisibility(LivingEvent.LivingVisibilityEvent event) {

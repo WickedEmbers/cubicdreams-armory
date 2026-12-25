@@ -15,7 +15,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.level.GameType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.common.Tags;
@@ -78,11 +77,12 @@ public final class BoneGhillieTests {
     /** B4: visibility multiplier: 1, 0.8, 0.6, 0.4, then 0.1 for the full set; times 0.8 when sneaking is vanilla's. */
     @GameTest(template = EMPTY)
     public static void visibilityPerPiece(GameTestHelper h) {
-        var wearer = h.makeMockPlayer(GameType.SURVIVAL);
+        var wearer = TestPlayer.at(h, 2.5, 1, 2.5);
+        var watcher = h.spawnWithNoFreeWill(EntityType.SPIDER, new BlockPos(2, 1, 4));
         double[] want = {1.0, 0.8, 0.6, 0.4, 0.1};
         for (int n = 0; n <= 4; n++) {
             for (int s = 0; s < 4; s++) wearer.setItemSlot(SLOTS[s], s < n ? new ItemStack(GHILLIE_SET.get(s)) : ItemStack.EMPTY);
-            double v = wearer.getVisibilityPercent(null);
+            double v = wearer.getVisibilityPercent(watcher);
             check(h, Math.abs(v - want[n]) < 1e-9, n + " pieces: visibility " + want[n] + ", was " + v);
         }
         wearer.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ModItems.BONE_HELMET.get()));   // other armour does not count
@@ -94,7 +94,7 @@ public final class BoneGhillieTests {
     @GameTest(template = EMPTY)
     public static void zombieMissesHiddenTarget(GameTestHelper h) {
         var zombie = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(0, 1, 2));
-        var target = h.makeMockPlayer(GameType.SURVIVAL);
+        var target = TestPlayer.at(h, 2.5, 1, 2.5);
         var pos = h.absoluteVec(new net.minecraft.world.phys.Vec3(4.5, 1, 2.5));
         target.moveTo(pos.x, pos.y, pos.z);
         var spot = TargetingConditions.forCombat().range(35.0);
@@ -138,10 +138,11 @@ public final class BoneGhillieTests {
     /** B9 (0.6.1): the full suit stacks with sneaking: 0.1 x 0.8 = 0.08. */
     @GameTest(template = EMPTY)
     public static void stacksWithSneaking(GameTestHelper h) {
-        var p = h.makeMockPlayer(GameType.SURVIVAL);
+        var p = TestPlayer.at(h, 2.5, 1, 2.5);
         for (int s = 0; s < 4; s++) p.setItemSlot(SLOTS[s], new ItemStack(GHILLIE_SET.get(s)));
         p.setShiftKeyDown(true);
-        check(h, Math.abs(p.getVisibilityPercent(null) - 0.08) < 1e-9, "sneaking in full suit 0.08, was " + p.getVisibilityPercent(null));
+        double v = p.getVisibilityPercent(h.spawnWithNoFreeWill(EntityType.SPIDER, new BlockPos(2, 1, 4)));
+        check(h, Math.abs(v - 0.08) < 1e-9, "sneaking in full suit 0.08, was " + v);
         h.succeed();
     }
 
@@ -163,6 +164,18 @@ public final class BoneGhillieTests {
         for (var item : ModItems.ALL) {
             var id = ResourceLocation.fromNamespaceAndPath(CubicDreamsArmory.MOD_ID, "recipes/combat/" + item.getId().getPath());
             check(h, adv.get(id) != null, "unlock advancement " + id);
+        }
+        h.succeed();
+    }
+
+    /** The tooltip of every ghillie piece states the real numbers. */
+    @GameTest(template = EMPTY)
+    public static void ghillieTooltip(GameTestHelper h) {
+        check(h, GhillieVisibility.hiddenPercent(1) == 20 && GhillieVisibility.hiddenPercent(4) == 90, "20% and 90%");
+        for (Item item : GHILLIE_SET) {
+            var lines = new java.util.ArrayList<net.minecraft.network.chat.Component>();
+            item.appendHoverText(new ItemStack(item), Item.TooltipContext.of(h.getLevel()), lines, net.minecraft.world.item.TooltipFlag.NORMAL);
+            check(h, lines.size() == 2, item + " has two tooltip lines");
         }
         h.succeed();
     }

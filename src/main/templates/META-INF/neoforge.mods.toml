@@ -8,12 +8,12 @@ version="${mod_version}"
 displayName="${mod_name}"
 authors="WickedEmbers"
 credits="Part of CubicDreams, a collection of Minecraft mods by WickedEmbers"
-description='''Armour and shields that fill the gaps other mods leave. Starts with wood armour and a wooden shield.'''
+description='''Armour and shields that fill the gaps other mods leave. Wood armour with a wooden shield, bone armour, and a ghillie suit that hides you from mobs.'''
 
 [[dependencies.${mod_id}]]
 modId="neoforge"
 type="required"
-versionRange="[${neo_version},)"
+versionRange="[${neo_version_oldest},)"
 ordering="NONE"
 side="BOTH"
 

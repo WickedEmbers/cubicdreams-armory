@@ -72,10 +72,10 @@ public final class ModItems {
             15, SoundEvents.ARMOR_EQUIP_LEATHER, () -> Ingredient.of(ItemTags.LEAVES),
             List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(CubicDreamsArmory.MOD_ID, "ghillie"))), 0.0F, 0.0F));
 
-    public static final DeferredItem<ArmorItem> GHILLIE_HOOD = armor("ghillie_hood", GHILLIE, ArmorItem.Type.HELMET, ARMOR_DURABILITY);
-    public static final DeferredItem<ArmorItem> GHILLIE_TUNIC = armor("ghillie_tunic", GHILLIE, ArmorItem.Type.CHESTPLATE, ARMOR_DURABILITY);
-    public static final DeferredItem<ArmorItem> GHILLIE_LEGGINGS = armor("ghillie_leggings", GHILLIE, ArmorItem.Type.LEGGINGS, ARMOR_DURABILITY);
-    public static final DeferredItem<ArmorItem> GHILLIE_BOOTS = armor("ghillie_boots", GHILLIE, ArmorItem.Type.BOOTS, ARMOR_DURABILITY);
+    public static final DeferredItem<ArmorItem> GHILLIE_HOOD = ghillie("ghillie_hood", ArmorItem.Type.HELMET);
+    public static final DeferredItem<ArmorItem> GHILLIE_TUNIC = ghillie("ghillie_tunic", ArmorItem.Type.CHESTPLATE);
+    public static final DeferredItem<ArmorItem> GHILLIE_LEGGINGS = ghillie("ghillie_leggings", ArmorItem.Type.LEGGINGS);
+    public static final DeferredItem<ArmorItem> GHILLIE_BOOTS = ghillie("ghillie_boots", ArmorItem.Type.BOOTS);
 
     public static final List<DeferredItem<? extends Item>> ALL = List.of(WOODEN_HELMET, WOODEN_CHESTPLATE, WOODEN_LEGGINGS, WOODEN_BOOTS, WOODEN_SHIELD,
             BONE_HELMET, BONE_CHESTPLATE, BONE_LEGGINGS, BONE_BOOTS, GHILLIE_HOOD, GHILLIE_TUNIC, GHILLIE_LEGGINGS, GHILLIE_BOOTS);
@@ -87,6 +87,10 @@ public final class ModItems {
 
     private static DeferredItem<ArmorItem> armor(String name, DeferredHolder<ArmorMaterial, ArmorMaterial> material, ArmorItem.Type type, int durability) {
         return ITEMS.register(name, () -> new ArmorItem(material, type, new Item.Properties().durability(durability)));
+    }
+
+    private static DeferredItem<ArmorItem> ghillie(String name, ArmorItem.Type type) {
+        return ITEMS.register(name, () -> new GhillieItem(GHILLIE, type, new Item.Properties().durability(ARMOR_DURABILITY)));
     }
 
     private ModItems() {}

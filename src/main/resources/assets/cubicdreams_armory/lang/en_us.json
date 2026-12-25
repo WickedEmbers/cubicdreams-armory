@@ -11,5 +11,7 @@
   "item.cubicdreams_armory.ghillie_hood": "Ghillie Hood",
   "item.cubicdreams_armory.ghillie_tunic": "Ghillie Tunic",
   "item.cubicdreams_armory.ghillie_leggings": "Ghillie Leggings",
-  "item.cubicdreams_armory.ghillie_boots": "Ghillie Boots"
+  "item.cubicdreams_armory.ghillie_boots": "Ghillie Boots",
+  "tooltip.cubicdreams_armory.ghillie": "Hides you from mobs: %s%% per piece",
+  "tooltip.cubicdreams_armory.ghillie_full": "Full suit: %s%%"
 }
