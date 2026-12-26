@@ -3,6 +3,7 @@ package cubicdreams.armory;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 
 /** CubicDreams - Armory: armour and shields that fill the gaps other mods leave. */
@@ -14,6 +15,8 @@ public final class CubicDreamsArmory {
         ModItems.ARMOR_MATERIALS.register(modBus);
         ModItems.ITEMS.register(modBus);
         modBus.addListener(CubicDreamsArmory::addToCreativeTab);
+        modBus.addListener(ShrubDisguise::registerPayload);
+        modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(ShrubDisguise::registerRule));
     }
 
     private static void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {

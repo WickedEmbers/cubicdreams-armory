@@ -1,6 +1,16 @@
 # CubicDreams - Armory: changelog
 
-- **1.0.0 (2026-12-25):** the first public release.
+- **1.1.0 (2026-12-25):** the sets get some character.
+  - **New: become a shrub.** Stand still for two seconds in the full ghillie suit, and everyone sees a shrub of the kind that grows around you. Moving, hitting, using something or getting hurt gives you away. It's only a look: hits and mobs work as before.
+  - The shrub rustles when you look around, has eyes now and then, and gets a cap of snow in the cold. Leaves around the edge of your screen show that you're hidden.
+  - Game rule `armoryShrubDisguise` to switch the shrub off.
+  - **New: wood floats.** The full wooden set carries you to the surface of deep water; sneak to dive.
+  - **New:** the Wooden Shield catches about half of the arrows it blocks, and you keep them.
+  - **New:** skeletons notice you at half the distance in the full bone set, and wolves tilt their heads at bone armour.
+  - Two advancements, and tooltips on every piece that say what it does.
+  - Nine new tests, 32 in total. Armour values, durability, recipes and item IDs are the same as in 1.0.0.
+  - Rejected: a smaller hitbox for the shrub and mobs ignoring it completely (both would change the balance), a settings file (one game rule is enough).
+- **1.0.0 (2026-12-25):** finished and tested, then followed by 1.1.0 on the same day.
   - **Fixed:** thin dark plates that floated under the hands, around the hips and under the feet, on all three sets. The armour textures also filled parts of the armour's shape that have no sides, so those parts hung in the air.
   - **New:** the tooltip of every ghillie piece says how well it hides you. Until now, nothing in the game explained what the suit is for.
   - **New:** works with NeoForge 21.1.1 and newer. Before, it needed 21.1.266 or newer.

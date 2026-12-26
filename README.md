@@ -10,18 +10,37 @@ Three sets of early armour for Minecraft 1.21.1 (NeoForge), and a shield to go w
 
 | Set | Armour | Made from | What it's for |
 |---|---|---|---|
-| **Wood**, with a Wooden Shield | 7, like leather | logs | Your very first day. It wears out quickly. |
-| **Bone** | 10, between leather and chainmail | bones | A step up from leather, without cows. |
-| **Ghillie suit** | 4 | leaves and sticks | Hiding. Mobs barely notice you in the full suit. |
+| **Wood**, with a Wooden Shield | 7, like leather | logs | Your very first day. It wears out quickly, but it floats. |
+| **Bone** | 10, between leather and chainmail | bones | A step up from leather, without cows. Skeletons take you for one of theirs. |
+| **Ghillie suit** | 4 | leaves and sticks | Hiding. Mobs barely notice you in the full suit, and players see a shrub. |
 
 - Any log, plank or leaf works, also from other mods.
 - Enchanting and repairing follow Minecraft's normal rules.
 - The ghillie suit only helps *before* a mob has seen you. Once it's chasing you, run.
-- There are no settings to learn. The recipes show up in the recipe book, and in JEI or EMI if you have one of them.
+- There are no settings to learn, only one game rule. The recipes show up in the recipe book, and in JEI or EMI if you have one of them.
 
 The full numbers, recipes and rules are in the [guide](GUIDE.md).
 
+## Become a shrub
+
+Put on the whole ghillie suit and stand still for two seconds. Everyone else now sees a shrub where you were, of the kind that grows around you: cherry leaves in a cherry grove, a cactus in the desert, snow on top in the cold. Your name is gone too. Now and then two eyes look out.
+
+Walk, jump, hit something, use an item or get hurt, and you're a player again in a puff of leaves. Looking around only makes the shrub shiver.
+
+It's only a look. You can still be hit where you stand, and mobs notice you just as they do when you move in the suit. If it's too sneaky for your server, switch it off with `/gamerule armoryShrubDisguise false`.
+
+## Small things to find
+
+- The full **wooden** set carries you to the surface of deep water. Sneak to dive.
+- About half of the arrows you block with the **Wooden Shield** get stuck in it, and then they're yours.
+- In the full **bone** set, skeletons notice you at half the distance. Wolves find it very interesting.
+- Two advancements.
+
 ## Pictures
+
+![Three shrubs in a forest, a desert and a cherry grove](docs/images/shrubs.png)
+
+*Three players, standing still.*
 
 ![Wood, bone and ghillie armour next to each other](docs/images/three-sets.png)
 

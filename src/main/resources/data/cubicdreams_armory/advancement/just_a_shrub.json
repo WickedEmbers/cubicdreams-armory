@@ -1,0 +1,19 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "id": "cubicdreams_armory:ghillie_hood"
+    },
+    "title": {
+      "translate": "advancements.cubicdreams_armory.just_a_shrub.title"
+    },
+    "description": {
+      "translate": "advancements.cubicdreams_armory.just_a_shrub.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

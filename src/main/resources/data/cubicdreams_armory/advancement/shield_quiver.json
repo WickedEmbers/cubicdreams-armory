@@ -1,0 +1,19 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "id": "cubicdreams_armory:wooden_shield"
+    },
+    "title": {
+      "translate": "advancements.cubicdreams_armory.shield_quiver.title"
+    },
+    "description": {
+      "translate": "advancements.cubicdreams_armory.shield_quiver.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

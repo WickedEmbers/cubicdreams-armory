@@ -1,6 +1,7 @@
 package cubicdreams.armory;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.ItemTags;
@@ -20,7 +21,7 @@ import java.util.Map;
 
 /**
  * Wood armour, bone armour and ghillie suit.
- * Everything follows the normal vanilla rules; only the numbers differ. The ghillie suit's hiding effect is in {@link GhillieVisibility}.
+ * Armour, wear, repairs and enchanting follow the normal vanilla rules. What the sets can do besides: {@link GhillieVisibility}, {@link ShrubDisguise}, {@link WoodAndBone}.
  */
 public final class ModItems {
     public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, CubicDreamsArmory.MOD_ID);
@@ -45,7 +46,7 @@ public final class ModItems {
     public static final DeferredItem<ArmorItem> WOODEN_BOOTS = armor("wooden_boots", ArmorItem.Type.BOOTS);
 
     /** A normal vanilla shield (same blocking and wear rules, repaired with planks) with 84 durability, 1/4 of vanilla's 336. */
-    public static final DeferredItem<ShieldItem> WOODEN_SHIELD = ITEMS.register("wooden_shield", () -> new ShieldItem(new Item.Properties().durability(84)));
+    public static final DeferredItem<ShieldItem> WOODEN_SHIELD = ITEMS.register("wooden_shield", () -> new WoodenShieldItem(new Item.Properties().durability(84)));
 
     /**
      * Bone: between leather (7) and chainmail (12): helmet 2, chestplate 4, leggings 3, boots 1 = 10. Leather's durability
@@ -72,10 +73,10 @@ public final class ModItems {
             15, SoundEvents.ARMOR_EQUIP_LEATHER, () -> Ingredient.of(ItemTags.LEAVES),
             List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(CubicDreamsArmory.MOD_ID, "ghillie"))), 0.0F, 0.0F));
 
-    public static final DeferredItem<ArmorItem> GHILLIE_HOOD = ghillie("ghillie_hood", ArmorItem.Type.HELMET);
-    public static final DeferredItem<ArmorItem> GHILLIE_TUNIC = ghillie("ghillie_tunic", ArmorItem.Type.CHESTPLATE);
-    public static final DeferredItem<ArmorItem> GHILLIE_LEGGINGS = ghillie("ghillie_leggings", ArmorItem.Type.LEGGINGS);
-    public static final DeferredItem<ArmorItem> GHILLIE_BOOTS = ghillie("ghillie_boots", ArmorItem.Type.BOOTS);
+    public static final DeferredItem<ArmorItem> GHILLIE_HOOD = armor("ghillie_hood", GHILLIE, ArmorItem.Type.HELMET, ARMOR_DURABILITY);
+    public static final DeferredItem<ArmorItem> GHILLIE_TUNIC = armor("ghillie_tunic", GHILLIE, ArmorItem.Type.CHESTPLATE, ARMOR_DURABILITY);
+    public static final DeferredItem<ArmorItem> GHILLIE_LEGGINGS = armor("ghillie_leggings", GHILLIE, ArmorItem.Type.LEGGINGS, ARMOR_DURABILITY);
+    public static final DeferredItem<ArmorItem> GHILLIE_BOOTS = armor("ghillie_boots", GHILLIE, ArmorItem.Type.BOOTS, ARMOR_DURABILITY);
 
     public static final List<DeferredItem<? extends Item>> ALL = List.of(WOODEN_HELMET, WOODEN_CHESTPLATE, WOODEN_LEGGINGS, WOODEN_BOOTS, WOODEN_SHIELD,
             BONE_HELMET, BONE_CHESTPLATE, BONE_LEGGINGS, BONE_BOOTS, GHILLIE_HOOD, GHILLIE_TUNIC, GHILLIE_LEGGINGS, GHILLIE_BOOTS);
@@ -86,12 +87,16 @@ public final class ModItems {
     }
 
     private static DeferredItem<ArmorItem> armor(String name, DeferredHolder<ArmorMaterial, ArmorMaterial> material, ArmorItem.Type type, int durability) {
-        return ITEMS.register(name, () -> new ArmorItem(material, type, new Item.Properties().durability(durability)));
+        return ITEMS.register(name, () -> new SetArmorItem(material, type, new Item.Properties().durability(durability), () -> about(material)));
     }
 
-    private static DeferredItem<ArmorItem> ghillie(String name, ArmorItem.Type type) {
-        return ITEMS.register(name, () -> new GhillieItem(GHILLIE, type, new Item.Properties().durability(ARMOR_DURABILITY)));
+    private static List<Component> about(DeferredHolder<ArmorMaterial, ArmorMaterial> material) {
+        if (material == WOOD) return List.of(line("wood"));
+        if (material == BONE) return List.of(line("bone"), line("bone_wolves"));
+        return List.of(line("ghillie", GhillieVisibility.hiddenPercent(1)), line("ghillie_full", GhillieVisibility.hiddenPercent(4)), line("ghillie_shrub"));
     }
+
+    private static Component line(String key, Object... numbers) { return Component.translatable("tooltip.cubicdreams_armory." + key, numbers); }
 
     private ModItems() {}
 }

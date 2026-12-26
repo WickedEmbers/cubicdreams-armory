@@ -8,7 +8,7 @@ version="${mod_version}"
 displayName="${mod_name}"
 authors="WickedEmbers"
 credits="Part of CubicDreams, a collection of Minecraft mods by WickedEmbers"
-description='''Armour and shields that fill the gaps other mods leave. Wood armour with a wooden shield, bone armour, and a ghillie suit that hides you from mobs.'''
+description='''Early armour with some character. Wood that floats, with a shield that catches arrows; bone that skeletons take for one of theirs; and a ghillie suit that hides you from mobs and turns you into a shrub when you stand still.'''
 
 [[dependencies.${mod_id}]]
 modId="neoforge"

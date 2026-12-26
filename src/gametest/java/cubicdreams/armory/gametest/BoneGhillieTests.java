@@ -86,7 +86,7 @@ public final class BoneGhillieTests {
             check(h, Math.abs(v - want[n]) < 1e-9, n + " pieces: visibility " + want[n] + ", was " + v);
         }
         wearer.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ModItems.BONE_HELMET.get()));   // other armour does not count
-        check(h, GhillieVisibility.piecesWorn(wearer) == 3, "bone helmet is not a ghillie piece");
+        check(h, cubicdreams.armory.SetArmorItem.piecesWorn(wearer, ModItems.GHILLIE) == 3, "bone helmet is not a ghillie piece");
         h.succeed();
     }
 
@@ -130,7 +130,7 @@ public final class BoneGhillieTests {
     public static void mobsAreNotHidden(GameTestHelper h) {
         var zombie = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 1, 2));
         for (int s = 0; s < 4; s++) zombie.setItemSlot(SLOTS[s], new ItemStack(GHILLIE_SET.get(s)));
-        check(h, GhillieVisibility.piecesWorn(zombie) == 4, "zombie wears 4 pieces");
+        check(h, cubicdreams.armory.SetArmorItem.piecesWorn(zombie, ModItems.GHILLIE) == 4, "zombie wears 4 pieces");
         check(h, zombie.getVisibilityPercent(null) == 1.0, "zombie not hidden, was " + zombie.getVisibilityPercent(null));
         h.succeed();
     }
@@ -175,7 +175,7 @@ public final class BoneGhillieTests {
         for (Item item : GHILLIE_SET) {
             var lines = new java.util.ArrayList<net.minecraft.network.chat.Component>();
             item.appendHoverText(new ItemStack(item), Item.TooltipContext.of(h.getLevel()), lines, net.minecraft.world.item.TooltipFlag.NORMAL);
-            check(h, lines.size() == 2, item + " has two tooltip lines");
+            check(h, lines.size() == 3, item + " has three tooltip lines");
         }
         h.succeed();
     }

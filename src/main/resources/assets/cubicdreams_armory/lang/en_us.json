@@ -13,5 +13,16 @@
   "item.cubicdreams_armory.ghillie_leggings": "Ghillie Leggings",
   "item.cubicdreams_armory.ghillie_boots": "Ghillie Boots",
   "tooltip.cubicdreams_armory.ghillie": "Hides you from mobs: %s%% per piece",
-  "tooltip.cubicdreams_armory.ghillie_full": "Full suit: %s%%"
+  "tooltip.cubicdreams_armory.ghillie_full": "Full suit: %s%%",
+  "tooltip.cubicdreams_armory.ghillie_shrub": "Stand still in it to become a shrub",
+  "tooltip.cubicdreams_armory.wood": "Full set: floats in water, sneak to dive",
+  "tooltip.cubicdreams_armory.bone": "Full set: skeletons notice you later",
+  "tooltip.cubicdreams_armory.bone_wolves": "Wolves find it very interesting",
+  "tooltip.cubicdreams_armory.shield": "Arrows can get stuck in it, and then they're yours",
+  "advancements.cubicdreams_armory.just_a_shrub.title": "Nobody Here but Us Shrubs",
+  "advancements.cubicdreams_armory.just_a_shrub.description": "Stand still in a full ghillie suit until the leaves close around you",
+  "advancements.cubicdreams_armory.shield_quiver.title": "Special Delivery",
+  "advancements.cubicdreams_armory.shield_quiver.description": "Catch an arrow with a Wooden Shield",
+  "gamerule.armoryShrubDisguise": "Ghillie suits turn players into shrubs",
+  "gamerule.armoryShrubDisguise.description": "Players who stand still for two seconds in a full ghillie suit look like a shrub to everyone."
 }
