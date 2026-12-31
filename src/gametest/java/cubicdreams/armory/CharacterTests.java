@@ -40,14 +40,14 @@ public final class CharacterTests {
 
     private static void still(TestPlayer p, int ticks) { for (int i = 0; i < ticks; i++) ShrubDisguise.tick(p); }
 
-    /** D1: a shrub after two seconds, not before; and a player again after anything that would give you away. */
+    /** D1: a shrub after one second, not before; and a player again after anything that would give you away. */
     @GameTest(template = EMPTY)
     public static void shrubAfterTwoSeconds(GameTestHelper h) {
         TestPlayer p = dressed(h, GHILLIE);
         still(p, ShrubDisguise.STILL_TICKS);
         check(h, ShrubDisguise.shrubOf(p) == null, "not yet a shrub");
         still(p, 1);
-        check(h, ShrubDisguise.shrubOf(p) != null, "a shrub after two seconds");
+        check(h, ShrubDisguise.shrubOf(p) != null, "a shrub after one second");
         p.setYRot(90); p.setXRot(30); still(p, 1);
         check(h, ShrubDisguise.shrubOf(p) != null, "looking around is fine");
         List<Runnable> giveaways = List.of(() -> p.setPos(p.getX() + 0.05, p.getY(), p.getZ()), () -> p.swing(InteractionHand.MAIN_HAND),

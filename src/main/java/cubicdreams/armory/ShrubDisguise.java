@@ -33,13 +33,13 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 
 /**
- * Stand still for two seconds in the full ghillie suit, and everyone sees a shrub of the kind that grows around you.
+ * Stand still for one second in the full ghillie suit, and everyone sees a shrub of the kind that grows around you.
  * The server decides who is a shrub and which one, so all players see the same; the drawing is in client/ShrubView.
  * It is only a look: size, hits and what mobs notice stay as they are (see {@link GhillieVisibility}).
  */
 @EventBusSubscriber(modid = CubicDreamsArmory.MOD_ID)
 public final class ShrubDisguise {
-    public static final int STILL_TICKS = 40;
+    public static final int STILL_TICKS = 20;
     private static final int REACH = 7;
     /** Blocks that make a good shrub when they are nearby: all leaves, and the wart blocks of the Nether's forests. Modpacks can add to it. */
     public static final TagKey<Block> FOLIAGE = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(CubicDreamsArmory.MOD_ID, "shrub_foliage"));

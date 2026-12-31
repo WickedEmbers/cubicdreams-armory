@@ -23,9 +23,9 @@ The full numbers, recipes and rules are in the [guide](GUIDE.md).
 
 ## Become a shrub
 
-Put on the whole ghillie suit and stand still for two seconds. Everyone else now sees a shrub where you were, of the kind that grows around you: cherry leaves in a cherry grove, a cactus in the desert, snow on top in the cold. Your name is gone too.
+Put on the whole ghillie suit and stand still for one second. Everyone else now sees a shrub where you were, of the kind that grows around you: cherry leaves in a cherry grove, a cactus in the desert, snow on top in the cold. Your name and your shadow are gone too, and nobody hears you hide.
 
-Walk, jump, hit something, use an item or get hurt, and you're a player again in a puff of leaves. Looking around only makes the shrub shiver.
+Walk, jump, hit something, use an item or get hurt, and you're a player again in a puff of leaves. You can look around freely: the shrub doesn't move.
 
 It's only a look. You can still be hit where you stand, and mobs notice you just as they do when you move in the suit. If it's too sneaky for your server, switch it off with `/gamerule armoryShrubDisguise false`.
 

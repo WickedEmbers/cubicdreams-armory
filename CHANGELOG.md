@@ -1,5 +1,11 @@
 # CubicDreams - Armory: changelog
 
+- **1.2.0 (2026-12-31):** hide properly.
+  - You become a shrub after one second instead of two.
+  - The shrub stands still when you look around. Before, its leaves shivered.
+  - It no longer has a player's shadow, and other players no longer hear or see leaves when you hide. When you're found out, they still do.
+  - The advancement for hiding is no longer announced in the chat.
+  - With Jade installed, looking at a hidden player shows the name of the plant, not of the player.
 - **1.1.1 (2026-12-31):** a real disguise.
   - The shrub no longer has eyes that look out now and then. They gave you away to other players.
   - The readme has more pictures.

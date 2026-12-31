@@ -22,6 +22,10 @@ neoForge {
     mods { "${mod_id}" { sourceSet(sourceSets.main); sourceSet(sourceSets.gametest) } }
 }
 
+// Jade is optional: with it, the name plate over a shrub shows the plant, not the player.
+repositories { exclusiveContent { forRepository { maven { url = 'https://api.modrinth.com/maven' } }; filter { includeGroup 'maven.modrinth' } } }
+dependencies { compileOnly "maven.modrinth:jade:${jade_version}" }
+
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
     var p = [minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range, neo_version_oldest: neo_version_oldest,
              loader_version_range: loader_version_range, mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version]

@@ -11,6 +11,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -38,7 +39,10 @@ import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Draws players as shrubs, with the rustling and the leafy edge on your own screen. */
+/**
+ * Draws players as shrubs, and the leafy edge on your own screen. A shrub must not give the player away: it stands perfectly still,
+ * has no shadow of a player, and appears without a sound for everyone but the player in it.
+ */
 @EventBusSubscriber(modid = CubicDreamsArmory.MOD_ID, value = Dist.CLIENT)
 public final class ShrubView {
     private static final ResourceLocation EDGE = ResourceLocation.fromNamespaceAndPath(CubicDreamsArmory.MOD_ID, "textures/gui/leafy_edge.png");
@@ -47,24 +51,27 @@ public final class ShrubView {
     private static final float[][] BUSH = {{0, 0, 0, 1, 0}, {0.42F, 0, 0.42F, 0.55F, 25}, {-0.44F, 0, -0.4F, 0.6F, 60}, {-0.42F, 0, 0.44F, 0.45F, 35}, {0.4F, 0, -0.44F, 0.5F, 50},
             {0.06F, 0.7F, -0.05F, 0.8F, 40}, {-0.04F, 1.28F, 0.05F, 0.5F, 15}};
 
-    private static final class Shrub {
-        final BlockState state;
-        float shake, shakeO;
-        Shrub(BlockState state) { this.state = state; }
-    }
-    private static final Map<Integer, Shrub> SHRUBS = new HashMap<>();
+    private static final Map<Integer, BlockState> SHRUBS = new HashMap<>();
+    private static final Map<PlayerRenderer, Float> NO_SHADOW = new HashMap<>();
     private static float edge, edgeO;
     private static int edgeColor = 0x5E8C31;
 
+    /** The shrub that this entity looks like, or null. */
+    static BlockState shrubOf(Entity entity) { return SHRUBS.get(entity.getId()); }
+
     static void onLook(ShrubDisguise.Look look) {
-        Shrub before = look.shrub().isAir() ? SHRUBS.remove(look.entity()) : SHRUBS.put(look.entity(), new Shrub(look.shrub()));
-        Level level = Minecraft.getInstance().level;
+        boolean hides = !look.shrub().isAir();
+        BlockState before = hides ? SHRUBS.put(look.entity(), look.shrub()) : SHRUBS.remove(look.entity());
+        Minecraft mc = Minecraft.getInstance();
+        Level level = mc.level;
         Entity entity = level == null ? null : level.getEntity(look.entity());
-        if (entity == null || (before == null) == look.shrub().isAir()) return;
-        BlockState state = before == null ? look.shrub() : before.state;
+        if (entity == null || (before == null) != hides) return;
+        if (hides && entity != mc.player) return;   // nobody else hears or sees you hide
+        BlockState state = hides ? look.shrub() : before;
         var sound = state.getSoundType(level, entity.blockPosition(), entity);
-        level.playLocalSound(entity.getX(), entity.getY(), entity.getZ(), before == null ? sound.getPlaceSound() : sound.getBreakSound(), SoundSource.PLAYERS,
+        level.playLocalSound(entity.getX(), entity.getY(), entity.getZ(), hides ? sound.getPlaceSound() : sound.getBreakSound(), SoundSource.PLAYERS,
                 0.5F, 0.9F + level.random.nextFloat() * 0.2F, false);
+        if (hides) return;
         for (int i = 0; i < 24; i++)
             level.addParticle(new BlockParticleOption(ParticleTypes.BLOCK, state).setPos(entity.blockPosition()), entity.getRandomX(0.9), entity.getRandomY(), entity.getRandomZ(0.9),
                     level.random.nextGaussian() * 0.1, 0.1, level.random.nextGaussian() * 0.1);
@@ -80,39 +87,33 @@ public final class ShrubView {
     static void onTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null) return;
-        SHRUBS.forEach((id, shrub) -> {
-            shrub.shakeO = shrub.shake;
-            if (mc.level.getEntity(id) instanceof Player p) {   // looking around makes the leaves shiver
-                float turn = Math.min(30, Math.abs(Mth.wrapDegrees(p.yHeadRot - p.yHeadRotO)));
-                shrub.shake = shrub.shake * 0.8F + turn * 0.05F;
-            }
-        });
-        Shrub own = SHRUBS.get(mc.player.getId());
+        BlockState own = SHRUBS.get(mc.player.getId());
         edgeO = edge;
         edge = Mth.clamp(edge + (own != null ? 1F : -2F) / FADE, 0, 1);
         if (own != null) {
-            int c = mc.getBlockColors().getColor(own.state, mc.level, mc.player.blockPosition(), 0);
-            edgeColor = c != -1 ? c : own.state.getMapColor(mc.level, mc.player.blockPosition()).col;
+            int c = mc.getBlockColors().getColor(own, mc.level, mc.player.blockPosition(), 0);
+            edgeColor = c != -1 ? c : own.getMapColor(mc.level, mc.player.blockPosition()).col;
         }
     }
 
     @SubscribeEvent
     static void onRenderPlayer(RenderPlayerEvent.Pre event) {
         Player player = event.getEntity();
-        Shrub shrub = SHRUBS.get(player.getId());
+        PlayerRenderer renderer = event.getRenderer();
+        Float shadow = NO_SHADOW.remove(renderer);   // the game draws the shadow after this event, with one size for all players
+        if (shadow != null) renderer.shadowRadius = shadow;
+        BlockState shrub = shrubOf(player);
         if (shrub == null) return;
-        if (event.getPackedLight() == LightTexture.FULL_BRIGHT && Minecraft.getInstance().screen != null) return;   // the figure in the inventory keeps showing you
+        if (player == Minecraft.getInstance().player && event.getPackedLight() == LightTexture.FULL_BRIGHT && Minecraft.getInstance().screen != null) return;   // the figure in the inventory keeps showing you
         event.setCanceled(true);
-        draw(player, shrub, event.getPartialTick(), event.getPoseStack(), event.getMultiBufferSource(), event.getPackedLight());
+        NO_SHADOW.put(renderer, renderer.shadowRadius);
+        renderer.shadowRadius = 0;
+        draw(player, shrub, event.getPoseStack(), event.getMultiBufferSource());
     }
 
-    private static void draw(Player player, Shrub shrub, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
+    private static void draw(Player player, BlockState state, PoseStack pose, MultiBufferSource buffers) {
         Level level = player.level();
         BlockPos pos = player.blockPosition();
-        BlockState state = shrub.state;
-        float time = player.tickCount + partial;
-        pose.pushPose();
-        pose.mulPose(Axis.ZP.rotationDegrees(Mth.sin(time * 1.9F) * Mth.lerp(partial, shrub.shakeO, shrub.shake)));
         if (state.is(ShrubDisguise.FOLIAGE) || state.is(Blocks.CHORUS_FLOWER)) {
             for (float[] b : BUSH) block(level, state, b[1] < 0.5F ? pos : pos.above(), pose, buffers, b[0], b[1], b[2], b[3], b[4]);
             if (level.canSeeSky(pos.above()) && level.getBiome(pos).value().coldEnoughToSnow(pos)) {
@@ -125,7 +126,6 @@ public final class ShrubView {
         } else {   // one big plant
             block(level, state, pos, pose, buffers, 0, 0, 0, state.getBlock() instanceof MushroomBlock ? 2.8F : 1.9F, 0);
         }
-        pose.popPose();
     }
 
     private static void block(Level level, BlockState state, BlockPos pos, PoseStack pose, MultiBufferSource buffers, float x, float y, float z, float scale, float turn) {

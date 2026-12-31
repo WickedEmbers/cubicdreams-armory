@@ -24,5 +24,5 @@
   "advancements.cubicdreams_armory.shield_quiver.title": "Special Delivery",
   "advancements.cubicdreams_armory.shield_quiver.description": "Catch an arrow with a Wooden Shield",
   "gamerule.armoryShrubDisguise": "Ghillie suits turn players into shrubs",
-  "gamerule.armoryShrubDisguise.description": "Players who stand still for two seconds in a full ghillie suit look like a shrub to everyone."
+  "gamerule.armoryShrubDisguise.description": "Players who stand still for one second in a full ghillie suit look like a shrub to everyone."
 }
