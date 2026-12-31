@@ -1,6 +1,6 @@
 # CubicDreams - Armory: guide
 
-Everything about version 1.2.0, for players and for anyone who wants to build or change the mod. The short version is in the [readme](README.md), and the history is in the [changelog](CHANGELOG.md).
+Everything about version 1.3.0, for players and for anyone who wants to build or change the mod. The short version is in the [readme](README.md), and the history is in the [changelog](CHANGELOG.md).
 
 ## Purpose
 A NeoForge mod with armour and shields that fill the gaps other mods leave. It is standalone. All art is original (drawn by `tools/make_textures.py`, no emblems or designs from other games). It has no sound files and only uses Minecraft's own sounds by name.
@@ -49,7 +49,8 @@ Armour points, wear, repair and enchanting follow the normal vanilla rules; only
 - Which shrub: the most common block of the tag `cubicdreams_armory:shrub_foliage` (all leaves, also from other mods, and the Nether's wart blocks) within 7 blocks. If there is none, it goes by the place: cactus in deserts, dead bush in badlands and on beaches, mushrooms in the Nether, in mushroom fields and in caves, chorus flower in the End, otherwise acacia, jungle, spruce or oak leaves. Under water it's kelp. Datapacks can add blocks to the tag.
 - You're a player again as soon as you move, jump, swing, use an item, get hurt, ride, sleep or take a piece off.
 - Nothing gives you away: the shrub doesn't move when you look around, has no player's shadow, and appears without a sound or leaves for others. The advancement isn't announced in the chat. With Jade installed, looking at you shows the plant's name instead of yours.
-- What still can: maps that show players, particles of potion effects, and the player list.
+- Maps (1.3.0): with JourneyMap or FTB Chunks, a shrub isn't on the maps of other players, nearby or far away, small map or large, and also not for operators. You stay on your own map, and you're back on theirs a moment after you move. Players far away come from the server, so there the map mod and this one must be on the server too.
+- What still can: other map mods, particles of potion effects, and the player list.
 - You see it yourself in the third-person view (F5). In first person, leaves around the edge of the screen show that you're hidden. The inventory still shows you.
 - It's only a look: your size, where you can be hit and what mobs notice don't change.
 - Game rule `armoryShrubDisguise` (on by default): `/gamerule armoryShrubDisguise false` switches it off.
@@ -65,12 +66,12 @@ Armour points, wear, repair and enchanting follow the normal vanilla rules; only
 **Advancements:** "Nobody Here but Us Shrubs" (be a shrub once) and "Special Delivery" (catch an arrow with the shield).
 
 ## Dependencies and environment
-- Minecraft **1.21.1**, NeoForge **21.1.1** or any newer 21.1 version. Tested with 21.1.1 and 21.1.266. No other dependencies. Works with Jade 15.10.6, which is optional.
+- Minecraft **1.21.1**, NeoForge **21.1.1** or any newer 21.1 version. Tested with 21.1.1 and 21.1.266. No other dependencies. Works with Jade 15.10.6, JourneyMap 6.0.9 and FTB Chunks 2101.1.24, all optional.
 - To build: Java **21** (built with OpenJDK 21.0.13), Gradle **9.2.1** (downloaded by `gradlew`), ModDevGradle **2.0.149**, Parchment mappings **2024.11.17**. Python **3** with Pillow (built with Pillow 13.0.0) only to redraw textures.
 - Keep a local copy of the mod file and the source. Everything else is downloaded by Gradle from maven.neoforged.net and Maven Central.
 
 ## Setup
-**Install:** close the game, put `cubicdreams_armory-1.21.1-1.2.0.jar` in the `mods` folder and take any older `cubicdreams_armory-*.jar` out. Worlds made with 0.5.0 or newer keep their items; version 0.5.0 gave the items new IDs, so older ones are lost.
+**Install:** close the game, put `cubicdreams_armory-1.21.1-1.3.0.jar` in the `mods` folder and take any older `cubicdreams_armory-*.jar` out. Worlds made with 0.5.0 or newer keep their items; version 0.5.0 gave the items new IDs, so older ones are lost.
 
 **Remove:** delete the jar from the `mods` folder. The mod's armour and shields disappear from your worlds, so make a backup first. The mod writes no settings or other files.
 
@@ -87,10 +88,11 @@ The first build downloads about 1 GB (Minecraft, NeoForge) into `~/.gradle`. Del
 ## How it was tested
 - `./gradlew runGameTestServer` runs 32 tests: numbers, repairs, enchanting, tags and fuel, all thirteen recipes on a crafting grid with mixed woods and leaves, real hits on the armour and the shield, a zombie that has to find a player with and without the full suit, when a shrub appears, disappears and which kind it is, floating, real arrows shot at the shield, and wolves and skeletons looking at bone armour.
 - All 32 pass on NeoForge 21.1.1 and 21.1.266. Inside a large modpack (ATM10 8.6 with extra mods, more than 500 in total) 31 pass; the other one checks the recipe book, and that pack switches recipe book unlocks off for every mod and for Minecraft itself.
-- With a real server and two real players: the second one sees the shrub appear and disappear, also after coming back from far away.
+- With a real server and two real players: the second one sees the shrub appear and disappear, also after coming back from far away. The same with JourneyMap (also with it only on the players' side) and with FTB Chunks: the hidden player is gone from the small map, from a large map that is already open, and from far away, and comes back after the disguise ends.
 - Looked at in the real game: every set and every single piece on armour stands and on a player, the shield in both hands, while blocking, dropped and in an item frame, armour trims, the enchantment shimmer, the tooltips, and shrubs in seven kinds of places, also inside that modpack.
 
 ## Technical notes
+- 1.3.0: `client/JourneyMapNearby` and `JourneyMapFar` are JourneyMap plugins, loaded only by JourneyMap, and use its official API (client event `ENTITY_RADAR_UPDATE_EVENT`, server event `PLAYER_RADAR_UPDATE_EVENT`); the build needs the API from JourneyMap's Maven, the game doesn't. The API of FTB Chunks can only add icons, so there are two small mixins: `EntityMapIcon.isVisible` for players nearby and `LongRangePlayerTracker.shouldTrack` on the server for those far away. `OnlyWithFtbChunks` loads them only with that mod, and none is required: if FTB Chunks changes these places, players show up on its map again, but the game doesn't break. Check this after an update of FTB Chunks.
 - 1.2.0: `client/JadeShrub` is a Jade plugin, loaded only by Jade; the build needs Jade's file from Modrinth's Maven, the game doesn't. The access transformer opens `EntityRenderer.shadowRadius`, because the game draws the shadow even if the player isn't drawn. `STILL_TICKS` is 20.
 - 1.1.1: the shrub's eyes and their texture are gone.
 - 1.1.0: `ShrubDisguise` (server: watches players in the full suit, picks the block, sends the payload `shrub_look` with entity ID and block state to everyone who tracks the player; sent again on `StartTracking`). `client/ShrubView` cancels the player's drawing in `RenderPlayerEvent.Pre` and draws the block model instead, seven scaled cubes for leaves; it also makes the screen edge (`gui/leafy_edge.png`). `WoodAndBone` holds floating, arrow catching and the wolf goal. `SetArmorItem` replaces `GhillieItem` and holds the tooltips and `wearsAll`. Tests in `CharacterTests`.

@@ -28,6 +28,7 @@ import net.minecraft.world.level.block.MushroomBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.RenderTypeHelper;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
@@ -59,9 +60,13 @@ public final class ShrubView {
     /** The shrub that this entity looks like, or null. */
     static BlockState shrubOf(Entity entity) { return SHRUBS.get(entity.getId()); }
 
+    /** Maps leave hidden players out, except you on your own map. */
+    public static boolean isHiddenFromMaps(Entity entity) { return entity != Minecraft.getInstance().player && shrubOf(entity) != null; }
+
     static void onLook(ShrubDisguise.Look look) {
         boolean hides = !look.shrub().isAir();
         BlockState before = hides ? SHRUBS.put(look.entity(), look.shrub()) : SHRUBS.remove(look.entity());
+        refreshOpenMap();
         Minecraft mc = Minecraft.getInstance();
         Level level = mc.level;
         Entity entity = level == null ? null : level.getEntity(look.entity());
@@ -75,6 +80,16 @@ public final class ShrubView {
         for (int i = 0; i < 24; i++)
             level.addParticle(new BlockParticleOption(ParticleTypes.BLOCK, state).setPos(entity.blockPosition()), entity.getRandomX(0.9), entity.getRandomY(), entity.getRandomZ(0.9),
                     level.random.nextGaussian() * 0.1, 0.1, level.random.nextGaussian() * 0.1);
+    }
+
+    /** FTB Chunks collects the icons of its large map only once in a while; this makes it look again. Its API has this only for the small map. */
+    private static void refreshOpenMap() {
+        if (!ModList.get().isLoaded("ftbchunks")) return;
+        try {
+            Class.forName("dev.ftb.mods.ftbchunks.client.gui.LargeMapScreen").getMethod("refreshIconsIfOpen").invoke(null);
+        } catch (ReflectiveOperationException | LinkageError e) {
+            // Another version of FTB Chunks: an open map changes a little later.
+        }
     }
 
     @SubscribeEvent

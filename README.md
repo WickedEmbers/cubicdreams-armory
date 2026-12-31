@@ -23,7 +23,7 @@ The full numbers, recipes and rules are in the [guide](GUIDE.md).
 
 ## Become a shrub
 
-Put on the whole ghillie suit and stand still for one second. Everyone else now sees a shrub where you were, of the kind that grows around you: cherry leaves in a cherry grove, a cactus in the desert, snow on top in the cold. Your name and your shadow are gone too, and nobody hears you hide.
+Put on the whole ghillie suit and stand still for one second. Everyone else now sees a shrub where you were, of the kind that grows around you: cherry leaves in a cherry grove, a cactus in the desert, snow on top in the cold. Your name and your shadow are gone too, and nobody hears you hide. You also vanish from other players' maps in JourneyMap and FTB Chunks for as long as you're a shrub.
 
 Walk, jump, hit something, use an item or get hurt, and you're a player again in a puff of leaves. You can look around freely: the shrub doesn't move.
 

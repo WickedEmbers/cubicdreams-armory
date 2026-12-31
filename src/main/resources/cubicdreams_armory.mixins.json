@@ -1,0 +1,7 @@
+{
+  "required": false,
+  "package": "cubicdreams.armory.mixin",
+  "plugin": "cubicdreams.armory.mixin.OnlyWithFtbChunks",
+  "compatibilityLevel": "JAVA_21",
+  "injectors": { "defaultRequire": 0 }
+}

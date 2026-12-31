@@ -10,6 +10,9 @@ authors="WickedEmbers"
 credits="Part of CubicDreams, a collection of Minecraft mods by WickedEmbers"
 description='''Early armour with some character. Wood that floats, with a shield that catches arrows; bone that skeletons take for one of theirs; and a ghillie suit that hides you from mobs and turns you into a shrub when you stand still.'''
 
+[[mixins]]
+config="cubicdreams_armory.mixins.json"
+
 [[dependencies.${mod_id}]]
 modId="neoforge"
 type="required"

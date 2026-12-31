@@ -1,5 +1,8 @@
 # CubicDreams - Armory: changelog
 
+- **1.3.0 (2026-12-31):** off the map.
+  - While you're a shrub, you're not on other players' maps in JourneyMap and FTB Chunks, nearby or far away. Your own map still shows you. Both mods stay optional.
+  - The readme has a word on balance.
 - **1.2.0 (2026-12-31):** hide properly.
   - You become a shrub after one second instead of two.
   - The shrub stands still when you look around. Before, its leaves shivered.
