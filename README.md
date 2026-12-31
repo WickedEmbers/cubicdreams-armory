@@ -23,7 +23,7 @@ The full numbers, recipes and rules are in the [guide](GUIDE.md).
 
 ## Become a shrub
 
-Put on the whole ghillie suit and stand still for two seconds. Everyone else now sees a shrub where you were, of the kind that grows around you: cherry leaves in a cherry grove, a cactus in the desert, snow on top in the cold. Your name is gone too. Now and then two eyes look out.
+Put on the whole ghillie suit and stand still for two seconds. Everyone else now sees a shrub where you were, of the kind that grows around you: cherry leaves in a cherry grove, a cactus in the desert, snow on top in the cold. Your name is gone too.
 
 Walk, jump, hit something, use an item or get hurt, and you're a player again in a puff of leaves. Looking around only makes the shrub shiver.
 
@@ -42,6 +42,10 @@ It's only a look. You can still be hit where you stand, and mobs notice you just
 
 *Three players, standing still.*
 
+![A forest with a zombie, seen through a frame of leaves](docs/images/screen-edge.png)
+
+*What you see yourself: the leaves around the screen tell you that you're hidden.*
+
 ![Wood, bone and ghillie armour next to each other](docs/images/three-sets.png)
 
 *Wood with its shield, bone, and the ghillie suit.*
@@ -49,6 +53,22 @@ It's only a look. You can still be hit where you stand, and mobs notice you just
 ![A player in a ghillie suit, a few blocks from a zombie that looks the other way](docs/images/hiding.png)
 
 *In the full suit, a zombie notices you at 3.5 blocks instead of 35.*
+
+![A player in bone armour between two wolves; one tilts its head](docs/images/wolves.png)
+
+*Wolves find bone armour very interesting.*
+
+![A player in wooden armour floating in a pond](docs/images/floating.png)
+
+*Wood floats.*
+
+![A player holding up the Wooden Shield](docs/images/shield.png)
+
+*The Wooden Shield. Half of the arrows get stuck in it, and you keep them.*
+
+![The inventory with all items and the tooltip of the Ghillie Tunic](docs/images/tooltip.png)
+
+*All thirteen items. The tooltips tell you what each set does.*
 
 ## Install
 

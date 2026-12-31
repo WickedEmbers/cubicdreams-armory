@@ -1,5 +1,8 @@
 # CubicDreams - Armory: changelog
 
+- **1.1.1 (2026-12-31):** a real disguise.
+  - The shrub no longer has eyes that look out now and then. They gave you away to other players.
+  - The readme has more pictures.
 - **1.1.0 (2026-12-25):** the sets get some character.
   - **New: become a shrub.** Stand still for two seconds in the full ghillie suit, and everyone sees a shrub of the kind that grows around you. Moving, hitting, using something or getting hurt gives you away. It's only a look: hits and mobs work as before.
   - The shrub rustles when you look around, has eyes now and then, and gets a cap of snow in the cold. Leaves around the edge of your screen show that you're hidden.

@@ -1,6 +1,6 @@
 # CubicDreams - Armory: guide
 
-Everything about version 1.1.0, for players and for anyone who wants to build or change the mod. The short version is in the [readme](README.md), and the history is in the [changelog](CHANGELOG.md).
+Everything about version 1.1.1, for players and for anyone who wants to build or change the mod. The short version is in the [readme](README.md), and the history is in the [changelog](CHANGELOG.md).
 
 ## Purpose
 A NeoForge mod with armour and shields that fill the gaps other mods leave. It is standalone. All art is original (drawn by `tools/make_textures.py`, no emblems or designs from other games). It has no sound files and only uses Minecraft's own sounds by name.
@@ -49,7 +49,6 @@ Armour points, wear, repair and enchanting follow the normal vanilla rules; only
 - Which shrub: the most common block of the tag `cubicdreams_armory:shrub_foliage` (all leaves, also from other mods, and the Nether's wart blocks) within 7 blocks. If there is none, it goes by the place: cactus in deserts, dead bush in badlands and on beaches, mushrooms in the Nether, in mushroom fields and in caves, chorus flower in the End, otherwise acacia, jungle, spruce or oak leaves. Under water it's kelp. Datapacks can add blocks to the tag.
 - You're a player again as soon as you move, jump, swing, use an item, get hurt, ride, sleep or take a piece off. Turning your head only makes the leaves rustle.
 - You see it yourself in the third-person view (F5). In first person, leaves around the edge of the screen show that you're hidden. The inventory still shows you.
-- About every ten seconds two eyes look out for two seconds and blink, on the side you're looking at.
 - It's only a look: your size, where you can be hit and what mobs notice don't change.
 - Game rule `armoryShrubDisguise` (on by default): `/gamerule armoryShrubDisguise false` switches it off.
 
@@ -69,7 +68,7 @@ Armour points, wear, repair and enchanting follow the normal vanilla rules; only
 - Keep a local copy of the mod file and the source. Everything else is downloaded by Gradle from maven.neoforged.net and Maven Central.
 
 ## Setup
-**Install:** close the game, put `cubicdreams_armory-1.21.1-1.1.0.jar` in the `mods` folder and take any older `cubicdreams_armory-*.jar` out. Worlds made with 0.5.0 or newer keep their items; version 0.5.0 gave the items new IDs, so older ones are lost.
+**Install:** close the game, put `cubicdreams_armory-1.21.1-1.1.1.jar` in the `mods` folder and take any older `cubicdreams_armory-*.jar` out. Worlds made with 0.5.0 or newer keep their items; version 0.5.0 gave the items new IDs, so older ones are lost.
 
 **Remove:** delete the jar from the `mods` folder. The mod's armour and shields disappear from your worlds, so make a backup first. The mod writes no settings or other files.
 
@@ -90,7 +89,8 @@ The first build downloads about 1 GB (Minecraft, NeoForge) into `~/.gradle`. Del
 - Looked at in the real game: every set and every single piece on armour stands and on a player, the shield in both hands, while blocking, dropped and in an item frame, armour trims, the enchantment shimmer, the tooltips, and shrubs in seven kinds of places, also inside that modpack.
 
 ## Technical notes
-- 1.1.0: `ShrubDisguise` (server: watches players in the full suit, picks the block, sends the payload `shrub_look` with entity ID and block state to everyone who tracks the player; sent again on `StartTracking`). `client/ShrubView` cancels the player's drawing in `RenderPlayerEvent.Pre` and draws the block model instead, seven scaled cubes for leaves; it also makes the rustling, the eyes (`entity/shrub_eyes.png`) and the screen edge (`gui/leafy_edge.png`). `WoodAndBone` holds floating, arrow catching and the wolf goal. `SetArmorItem` replaces `GhillieItem` and holds the tooltips and `wearsAll`. Tests in `CharacterTests`.
+- 1.1.1: the shrub's eyes and their texture are gone.
+- 1.1.0: `ShrubDisguise` (server: watches players in the full suit, picks the block, sends the payload `shrub_look` with entity ID and block state to everyone who tracks the player; sent again on `StartTracking`). `client/ShrubView` cancels the player's drawing in `RenderPlayerEvent.Pre` and draws the block model instead, seven scaled cubes for leaves; it also makes the rustling and the screen edge (`gui/leafy_edge.png`). `WoodAndBone` holds floating, arrow catching and the wolf goal. `SetArmorItem` replaces `GhillieItem` and holds the tooltips and `wearsAll`. Tests in `CharacterTests`.
 - 1.0.0: `GhillieItem` adds the tooltip, with the numbers taken from `GhillieVisibility`. `ClientSetup` is now a client-only `@Mod` class, because older NeoForge 21.1 versions don't choose the mod event bus by themselves. The oldest accepted version is `neo_version_oldest` in `gradle.properties`. `make_textures.py` draws the lids of a box only where the sides reach them.
 - 0.6.1: `GhillieVisibility` returns early unless the entity is a `Player`. Recipe unlocks: `data/cubicdreams_armory/advancement/recipes/combat/<item>.json` (trigger `inventory_changed` on the material tag). Tests B8–B11.
 - 0.6.0: `ModItems` also holds materials `bone` and `ghillie`; `GhillieVisibility` (game event bus) multiplies `LivingVisibilityEvent` by 0.8/0.6/0.4/0.1 for 1–4 worn ghillie pieces (checked in NeoForge 21.1.266: `LivingEntity#getVisibilityPercent` → `CommonHooks.getEntityVisibilityMultiplier`; `TargetingConditions` uses max(range × visibility, 2); `TargetGoal#canContinueToUse` ignores visibility). Worn textures `bone_layer_*.png`, `ghillie_layer_*.png`. Tests in `BoneGhillieTests`.

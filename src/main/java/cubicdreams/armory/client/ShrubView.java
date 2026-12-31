@@ -2,7 +2,6 @@ package cubicdreams.armory.client;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import cubicdreams.armory.CubicDreamsArmory;
 import cubicdreams.armory.ShrubDisguise;
@@ -39,13 +38,12 @@ import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Draws players as shrubs, with the rustling, the eyes that peek out now and then, and the leafy edge on your own screen. */
+/** Draws players as shrubs, with the rustling and the leafy edge on your own screen. */
 @EventBusSubscriber(modid = CubicDreamsArmory.MOD_ID, value = Dist.CLIENT)
 public final class ShrubView {
-    private static final ResourceLocation EYES = ResourceLocation.fromNamespaceAndPath(CubicDreamsArmory.MOD_ID, "textures/entity/shrub_eyes.png");
     private static final ResourceLocation EDGE = ResourceLocation.fromNamespaceAndPath(CubicDreamsArmory.MOD_ID, "textures/gui/leafy_edge.png");
     private static final int EDGE_W = 256, EDGE_H = 144, FADE = 12;
-    /** A bush is made of blocks of leaves in different sizes: x, y, z, size, turn. The first is the big one below, where the eyes are; the last carries snow. */
+    /** A bush is made of blocks of leaves in different sizes: x, y, z, size, turn. The first is the big one below, the last carries snow. */
     private static final float[][] BUSH = {{0, 0, 0, 1, 0}, {0.42F, 0, 0.42F, 0.55F, 25}, {-0.44F, 0, -0.4F, 0.6F, 60}, {-0.42F, 0, 0.44F, 0.45F, 35}, {0.4F, 0, -0.44F, 0.5F, 50},
             {0.06F, 0.7F, -0.05F, 0.8F, 40}, {-0.04F, 1.28F, 0.05F, 0.5F, 15}};
 
@@ -112,25 +110,21 @@ public final class ShrubView {
         Level level = player.level();
         BlockPos pos = player.blockPosition();
         BlockState state = shrub.state;
-        float time = player.tickCount + partial, half;
+        float time = player.tickCount + partial;
         pose.pushPose();
         pose.mulPose(Axis.ZP.rotationDegrees(Mth.sin(time * 1.9F) * Mth.lerp(partial, shrub.shakeO, shrub.shake)));
-        if (state.is(ShrubDisguise.FOLIAGE) || state.is(Blocks.CHORUS_FLOWER)) {   
-            half = 0.5F;
+        if (state.is(ShrubDisguise.FOLIAGE) || state.is(Blocks.CHORUS_FLOWER)) {
             for (float[] b : BUSH) block(level, state, b[1] < 0.5F ? pos : pos.above(), pose, buffers, b[0], b[1], b[2], b[3], b[4]);
             if (level.canSeeSky(pos.above()) && level.getBiome(pos).value().coldEnoughToSnow(pos)) {
                 float[] top = BUSH[BUSH.length - 1];
                 block(level, Blocks.SNOW.defaultBlockState(), pos.above(), pose, buffers, top[0], top[1] + top[3], top[2], top[3], top[4]);
             }
         } else if (state.is(Blocks.CACTUS) || state.is(Blocks.KELP_PLANT)) {   // two on top of each other
-            half = state.is(Blocks.CACTUS) ? 0.44F * 0.95F : 0.2F;
             block(level, state, pos, pose, buffers, 0, 0, 0, 0.95F, 0);
             block(level, state.is(Blocks.CACTUS) ? state : Blocks.KELP.defaultBlockState(), pos.above(), pose, buffers, 0, 0.95F, 0, 0.95F, 0);
         } else {   // one big plant
-            half = 0.2F;
             block(level, state, pos, pose, buffers, 0, 0, 0, state.getBlock() instanceof MushroomBlock ? 2.8F : 1.9F, 0);
         }
-        eyes(player, time, partial, half, pose, buffers, light);
         pose.popPose();
     }
 
@@ -147,30 +141,6 @@ public final class ShrubView {
             dispatcher.getModelRenderer().tesselateBlock(level, model, state, pos, pose, buffers.getBuffer(RenderTypeHelper.getMovingBlockRenderType(type)), false,
                     RandomSource.create(), 42, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, type);
         pose.popPose();
-    }
-
-    /** Every ten seconds or so, two eyes look out for a moment, blink, and are gone. They sit on the side the player is looking at. */
-    private static void eyes(Player player, float time, float partial, float half, PoseStack pose, MultiBufferSource buffers, int light) {
-        float t = (time + player.getId() * 37) % 200;
-        if (t > 44 || t > 20 && t < 24) return;
-        float yaw = Mth.wrapDegrees(Mth.rotLerp(partial, player.yHeadRotO, player.yHeadRot));
-        float side = Math.round(yaw / 90F) * 90F;
-        float along = Mth.clamp(half * (float) Math.tan((yaw - side) * Mth.DEG_TO_RAD), -half + 0.2F, half - 0.2F);
-        if (half < 0.25F) { side = yaw; along = 0; }
-        pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(-side));
-        pose.translate(-along, 0.74, half + (half == 0.5F ? 0.14F : 0.012F));
-        VertexConsumer out = buffers.getBuffer(RenderType.entityCutoutNoCull(EYES));
-        PoseStack.Pose last = pose.last();
-        corner(out, last, -0.1875F, -0.0625F, 0, 1, light);
-        corner(out, last, 0.1875F, -0.0625F, 1, 1, light);
-        corner(out, last, 0.1875F, 0.0625F, 1, 0, light);
-        corner(out, last, -0.1875F, 0.0625F, 0, 0, light);
-        pose.popPose();
-    }
-
-    private static void corner(VertexConsumer out, PoseStack.Pose pose, float x, float y, float u, float v, int light) {
-        out.addVertex(pose, x, y, 0).setColor(255, 255, 255, 255).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 0, 1, 0);
     }
 
     /** Leaves around the edge of your own screen, in the colour of the shrub: this is how you know you're hidden. */
