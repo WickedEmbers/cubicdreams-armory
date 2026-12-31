@@ -92,6 +92,12 @@ LGPL-3.0-or-later. The texts are in `COPYING.LESSER` and `COPYING`.
 
 ---
 
+**A word on balance**
+
+I make these mods for fun, mostly with All the Mods 10 and a pile of extra mods in mind. Most of them haven't been tested for balance, so some items may be too strong, too weak, or pair oddly with other mods. If something feels off, tell me on [GitHub](https://github.com/WickedEmbers/cubicdreams-armory/issues). And if it's gloriously overpowered, enjoy it while it lasts!
+
+---
+
 This mod was dreamed up and shaped by me, first for my own world and the friends I play with. It's a passion project, and I want to share it with the world in the hope that someone finds some joy in it.
 
 I made it with AI tools, which did much of the heavy lifting: most of the code, textures and texts come from them. The direction and the play-testing are mine, and so are most of the ideas.
