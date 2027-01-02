@@ -1,5 +1,6 @@
 # CubicDreams - Armory: changelog
 
+- **1.4.1 (2027-01-02):** bosses really aren't fooled now. In the full ghillie suit, a wither didn't notice you until you were almost next to it, as a shrub or not. Bosses and wardens now see through the whole suit.
 - **1.4.0 (2027-01-02):** what the playtesters said.
   - Opening chests, crafting, eating, placing and breaking blocks no longer reveal you. Moving, getting hurt, attacking and shooting do.
   - You become a shrub after two seconds instead of one, so you don't pop in and out as often.

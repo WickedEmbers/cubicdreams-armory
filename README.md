@@ -25,7 +25,7 @@ The full numbers, recipes and rules are in the [guide](GUIDE.md).
 
 Put on the whole ghillie suit and stand still for two seconds. Everyone else now sees a shrub where you were, of the kind that grows around you: cherry leaves in a cherry grove, a cactus in the desert, snow on top in the cold. Your name and your shadow are gone too, and nobody hears you hide. You also vanish from other players' maps in JourneyMap and FTB Chunks for as long as you're a shrub.
 
-Mobs don't notice you at all now, and those that were after you lose track. Only bosses and wardens aren't fooled, and a mob you've hit still comes for you.
+Mobs don't notice you at all now, and those that were after you lose track. Only bosses and wardens aren't fooled, not even by the suit itself, and a mob you've hit still comes for you.
 
 You can look around, open chests, craft and eat in there. Walk, jump, attack, shoot or get hurt, and you're a player again in a puff of leaves. And if someone looks closely: now and then, two eyes peek out and blink.
 

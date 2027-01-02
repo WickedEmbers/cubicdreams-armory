@@ -121,7 +121,7 @@ public final class CharacterTests {
         check(h, wither.getTarget() == p, "a boss isn't fooled");
         chaser.setTarget(p);
         check(h, chaser.getTarget() == null, "can't pick a shrub");
-        check(h, chaser.getType() != wither.getType() && p.getVisibilityPercent(chaser) == 0 && p.getVisibilityPercent(wither) > 0.09, "invisible to one, not to the boss");
+        check(h, chaser.getType() != wither.getType() && p.getVisibilityPercent(chaser) == 0 && p.getVisibilityPercent(wither) == 1, "invisible to one; the boss sees through the suit");
         check(h, EntityType.WARDEN.is(ShrubAndMobs.NEVER_FOOLED) && EntityType.ENDER_DRAGON.is(ShrubAndMobs.NEVER_FOOLED), "warden and dragon");
         p.setPos(p.getX() + 0.5, p.getY(), p.getZ()); still(p, 1);
         chaser.setTarget(p);

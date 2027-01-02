@@ -1,6 +1,6 @@
 # CubicDreams - Armory: guide
 
-Everything about version 1.4.0, for players and for anyone who wants to build or change the mod. The short version is in the [readme](README.md), and the history is in the [changelog](CHANGELOG.md).
+Everything about version 1.4.1, for players and for anyone who wants to build or change the mod. The short version is in the [readme](README.md), and the history is in the [changelog](CHANGELOG.md).
 
 ## Purpose
 A NeoForge mod with armour and shields that fill the gaps other mods leave. It is standalone. All art is original (drawn by `tools/make_textures.py`, no emblems or designs from other games). It has no sound files and only uses Minecraft's own sounds by name.
@@ -38,7 +38,7 @@ Armour points, wear, repair and enchanting follow the normal vanilla rules; only
 
 - **Ghillie hiding:** mobs notice you only within (their follow range × your visibility). Each ghillie piece cuts visibility by 20% (1–3 pieces: 0.8 / 0.6 / 0.4); the full set cuts it by 90% (0.1). It stacks with sneaking (×0.8) and mob heads (×0.5). A zombie (follow range 35) then spots you at 3.5 blocks instead of 35; skeletons, spiders and creepers (16) at the game's minimum of 2 blocks.
 - **Tooltips:** every ghillie piece says how much it hides you (1.0.0). All pieces and the shield say what they do (1.1.0).
-- **Ghillie limits:** it only hides players (a zombie that picks up ghillie pieces stays visible). It only stops mobs *starting* to target you. A mob that already chases you keeps chasing within its normal range, so hide before they see you, or become a shrub (below). Mobs with their own targeting code (some modded mobs; endermen when you look at them) may ignore it. It does nothing for sound: ordinary mobs don't hear, and sneaking already hides you from the Warden and sculk sensors.
+- **Ghillie limits:** it doesn't work on bosses and wardens (1.4.1). It only hides players (a zombie that picks up ghillie pieces stays visible). It only stops mobs *starting* to target you. A mob that already chases you keeps chasing within its normal range, so hide before they see you, or become a shrub (below). Mobs with their own targeting code (some modded mobs; endermen when you look at them) may ignore it. It does nothing for sound: ordinary mobs don't hear, and sneaking already hides you from the Warden and sculk sensors.
 - **Recipe book (0.6.1):** every recipe unlocks in the vanilla recipe book once you hold its material (logs, bones or leaves), like vanilla armour.
 - **Normal rules** for both sets: enchantability 15, all enchantments, anvil repair with bones (`c:bones`) or any leaves (`minecraft:leaves`). Equip sounds: turtle shell (bone), leather (ghillie). Neither burns as fuel. No recipe clashes in the ATM10 8.6 recipe scan.
 - **Looks:** bone: pale plates with dark seams and cracks; ghillie: leaf litter with twigs and a ragged, tufted fringe; both leave the face open.
@@ -83,7 +83,7 @@ Armour points, wear, repair and enchanting follow the normal vanilla rules; only
 - Keep a local copy of the mod file and the source. Everything else is downloaded by Gradle from maven.neoforged.net and Maven Central.
 
 ## Setup
-**Install:** close the game, put `cubicdreams_armory-1.21.1-1.4.0.jar` in the `mods` folder and take any older `cubicdreams_armory-*.jar` out. Worlds made with 0.5.0 or newer keep their items; version 0.5.0 gave the items new IDs, so older ones are lost.
+**Install:** close the game, put `cubicdreams_armory-1.21.1-1.4.1.jar` in the `mods` folder and take any older `cubicdreams_armory-*.jar` out. Worlds made with 0.5.0 or newer keep their items; version 0.5.0 gave the items new IDs, so older ones are lost.
 
 **Remove:** delete the jar from the `mods` folder. The mod's armour and shields disappear from your worlds, so make a backup first. Its settings file `config/cubicdreams_armory-common.toml` stays; you can delete it.
 
@@ -104,6 +104,7 @@ The first build downloads about 1 GB (Minecraft, NeoForge) into `~/.gradle`. Del
 - Looked at in the real game: every set and every single piece on armour stands and on a player, the shield in both hands, while blocking, dropped and in an item frame, armour trims, the enchantment shimmer, the tooltips, and shrubs in seven kinds of places, also inside that modpack.
 
 ## Technical notes
+- 1.4.1: `GhillieVisibility` leaves the mobs in `never_fooled_by_shrubs` alone. A wither looks for targets within 20 blocks, so the suit's 10% had left it 2. The name of the tag stayed, although it now covers the suit too.
 - 1.4.0: `Config` (common settings). `ShrubDisguise.act` reveals a player by chance; it's called for `AttackEntityEvent`, direct damage, projectiles that start within 3 blocks of their owner (fishing hooks aside), `PlayerInteractEvent` and the start of breaking a block. `ShrubAndMobs` cancels `LivingChangeTargetEvent`, and on hiding it stops the running target goals of mobs nearby and clears their target. `GhillieVisibility` gives 0 for a fooled mob. The eyes are in `ShrubView.eyes`, texture `entity/shrub_eyes.png`.
 - 1.3.0: `client/JourneyMapNearby` and `JourneyMapFar` are JourneyMap plugins, loaded only by JourneyMap, and use its official API (client event `ENTITY_RADAR_UPDATE_EVENT`, server event `PLAYER_RADAR_UPDATE_EVENT`); the build needs the API from JourneyMap's Maven, the game doesn't. The API of FTB Chunks can only add icons, so there are two small mixins: `EntityMapIcon.isVisible` for players nearby and `LongRangePlayerTracker.shouldTrack` on the server for those far away. `OnlyWithFtbChunks` loads them only with that mod, and none is required: if FTB Chunks changes these places, players show up on its map again, but the game doesn't break. Check this after an update of FTB Chunks.
 - 1.2.0: `client/JadeShrub` is a Jade plugin, loaded only by Jade; the build needs Jade's file from Modrinth's Maven, the game doesn't. The access transformer opens `EntityRenderer.shadowRadius`, because the game draws the shadow even if the player isn't drawn. 
