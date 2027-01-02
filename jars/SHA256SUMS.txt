@@ -14,3 +14,4 @@ ecff0cf63b65234cb59973e8b2ba0d57dc8a3e686b138d3b6482d2b4674ef14a  cubicdreams_ar
 0dc901f68574c4d0db1a7f85f8f99d1187c4b3edc8e04db1f4b5475b33ab062f  cubicdreams_armory-1.21.1-1.2.0.jar
 eb8bd17b54db895c97a6eb6fce0c3d50ed282f020ab510933918c2278b4ac0c4  cubicdreams_armory-1.21.1-1.3.0.jar
 2b4a4b46bfb49ba09bd9ee5ab84df85e226d078ab08d061d059d3e548a607937  cubicdreams_armory-1.21.1-1.4.0.jar
+d0ab58b4711482ddbfc0e3438d62bbec60bceb229723d5b4488a61aa55977872  cubicdreams_armory-1.21.1-1.4.1.jar
