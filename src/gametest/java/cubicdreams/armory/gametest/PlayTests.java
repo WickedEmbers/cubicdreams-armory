@@ -84,7 +84,12 @@ public final class PlayTests {
     /** C2: a raised Wooden Shield stops a hit from the front and wears exactly like Minecraft's own (1 + the damage, unless another mod changes that). */
     @GameTest(template = EMPTY, batch = "shield")
     public static void shieldTakesAHit(GameTestHelper h) {
-        int ours = wearFromAHit(h, ModItems.WOODEN_SHIELD.get()), minecrafts = wearFromAHit(h, Items.SHIELD);
+        // the least wear of ten hits each: in the full pack another mod saves most of the wear of any shield, by chance
+        int ours = Integer.MAX_VALUE, minecrafts = Integer.MAX_VALUE;
+        for (int i = 0; i < 10; i++) {
+            ours = Math.min(ours, wearFromAHit(h, ModItems.WOODEN_SHIELD.get()));
+            minecrafts = Math.min(minecrafts, wearFromAHit(h, Items.SHIELD));
+        }
         com.mojang.logging.LogUtils.getLogger().info("Shield wear from a hit of 3: ours {}, Minecraft's {}", ours, minecrafts);
         check(h, ours == minecrafts, "wear " + minecrafts + " like Minecraft's shield, was " + ours);
         h.succeed();

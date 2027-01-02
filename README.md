@@ -17,17 +17,19 @@ Three sets of early armour for Minecraft 1.21.1 (NeoForge), and a shield to go w
 - Any log, plank or leaf works, also from other mods.
 - Enchanting and repairing follow Minecraft's normal rules.
 - The ghillie suit only helps *before* a mob has seen you. Once it's chasing you, run.
-- There are no settings to learn, only one game rule. The recipes show up in the recipe book, and in JEI or EMI if you have one of them.
+- It works without touching any settings. If you want to change how the shrub works, there's a small settings file. The recipes show up in the recipe book, and in JEI or EMI if you have one of them.
 
 The full numbers, recipes and rules are in the [guide](GUIDE.md).
 
 ## Become a shrub
 
-Put on the whole ghillie suit and stand still for one second. Everyone else now sees a shrub where you were, of the kind that grows around you: cherry leaves in a cherry grove, a cactus in the desert, snow on top in the cold. Your name and your shadow are gone too, and nobody hears you hide. You also vanish from other players' maps in JourneyMap and FTB Chunks for as long as you're a shrub.
+Put on the whole ghillie suit and stand still for two seconds. Everyone else now sees a shrub where you were, of the kind that grows around you: cherry leaves in a cherry grove, a cactus in the desert, snow on top in the cold. Your name and your shadow are gone too, and nobody hears you hide. You also vanish from other players' maps in JourneyMap and FTB Chunks for as long as you're a shrub.
 
-Walk, jump, hit something, use an item or get hurt, and you're a player again in a puff of leaves. You can look around freely: the shrub doesn't move.
+Mobs don't notice you at all now, and those that were after you lose track. Only bosses and wardens aren't fooled, and a mob you've hit still comes for you.
 
-It's only a look. You can still be hit where you stand, and mobs notice you just as they do when you move in the suit. If it's too sneaky for your server, switch it off with `/gamerule armoryShrubDisguise false`.
+You can look around, open chests, craft and eat in there. Walk, jump, attack, shoot or get hurt, and you're a player again in a puff of leaves. And if someone looks closely: now and then, two eyes peek out and blink.
+
+You can still be hit where you stand. How long you have to stand still, what reveals you and whether mobs are fooled is up to you, in the settings. If it's too sneaky for your server, switch it off with `/gamerule armoryShrubDisguise false`.
 
 ## Small things to find
 
@@ -40,7 +42,7 @@ It's only a look. You can still be hit where you stand, and mobs notice you just
 
 ![Three shrubs in a forest, a desert and a cherry grove](docs/images/shrubs.png)
 
-*Three players, standing still.*
+*Three players, standing still. Now and then they peek out.*
 
 ![A forest with a zombie, seen through a frame of leaves](docs/images/screen-edge.png)
 

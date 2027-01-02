@@ -11,6 +11,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.projectile.FishingHook;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -21,7 +23,10 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -33,19 +38,21 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 
 /**
- * Stand still for one second in the full ghillie suit, and everyone sees a shrub of the kind that grows around you.
+ * Stand still for two seconds in the full ghillie suit, and everyone sees a shrub of the kind that grows around you.
+ * Moving, getting hurt and attacking reveal you; opening chests and other harmless things don't (chances in {@link Config}).
  * The server decides who is a shrub and which one, so all players see the same; the drawing is in client/ShrubView.
- * It is only a look: size, hits and what mobs notice stay as they are (see {@link GhillieVisibility}).
+ * For players it is only a look: size and hits stay as they are. What mobs make of it is in {@link ShrubAndMobs}.
  */
 @EventBusSubscriber(modid = CubicDreamsArmory.MOD_ID)
 public final class ShrubDisguise {
-    public static final int STILL_TICKS = 20;
     private static final int REACH = 7;
+    /** An arrow that starts this close to its owner was shot by hand, not by a turret or a pet. */
+    private static final double BY_HAND = 3;
     /** Blocks that make a good shrub when they are nearby: all leaves, and the wart blocks of the Nether's forests. Modpacks can add to it. */
     public static final TagKey<Block> FOLIAGE = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(CubicDreamsArmory.MOD_ID, "shrub_foliage"));
     public static GameRules.Key<GameRules.BooleanValue> rule;
 
-    private static final class Watch { Vec3 at; Level level; int still; BlockState shrub; }
+    private static final class Watch { Vec3 at; Level level; int still; long used = -1; BlockState shrub; }
     private static final Map<UUID, Watch> WATCHED = new ConcurrentHashMap<>();
 
     /** Tells the players who can see it that this player looks like a shrub now, or, with air, like a player again. */
@@ -86,15 +93,57 @@ public final class ShrubDisguise {
         if (w.level != player.level() || !player.position().equals(w.at)) {
             reveal(player, w);
             w.level = player.level(); w.at = player.position(); w.still = 0;
-        } else if (w.shrub == null && ++w.still >= STILL_TICKS) {
+        } else if (w.shrub == null && ++w.still >= Config.delayTicks()) {
             w.shrub = pick(player.serverLevel(), player.blockPosition());
             PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, new Look(player.getId(), w.shrub));
             WoodAndBone.award(player, "just_a_shrub");
-        }
+            ShrubAndMobs.loseTrack(player);
+        } else if (w.shrub != null && player.tickCount % 20 == 0) ShrubAndMobs.loseTrack(player);
+    }
+
+    /** The player does something that reveals them with this chance, in percent. Then the wait starts again. */
+    static void act(ServerPlayer player, int chance) {
+        Watch w = WATCHED.get(player.getUUID());
+        if (w == null || chance <= 0 || player.getRandom().nextInt(100) >= chance) return;
+        reveal(player, w);
+        w.still = 0;
+    }
+
+    @SubscribeEvent
+    static void onAttack(AttackEntityEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) act(player, Config.ATTACK.get());
+    }
+
+    /** Shooting and throwing, also with weapons and spells from other mods. */
+    @SubscribeEvent
+    static void onShot(EntityJoinLevelEvent event) {
+        if (!event.getLevel().isClientSide && !event.loadedFromDisk() && event.getEntity() instanceof Projectile shot && !(shot instanceof FishingHook)
+                && shot.getOwner() instanceof ServerPlayer player && shot.distanceToSqr(player.getEyePosition()) < BY_HAND * BY_HAND) act(player, Config.ATTACK.get());
+    }
+
+    @SubscribeEvent
+    static void onUse(PlayerInteractEvent.RightClickBlock event) { use(event); }
+    @SubscribeEvent
+    static void onUse(PlayerInteractEvent.RightClickItem event) { use(event); }
+    @SubscribeEvent
+    static void onUse(PlayerInteractEvent.EntityInteract event) { use(event); }
+
+    /** One click can be several of these events, one for each hand for example. It counts once. */
+    private static void use(PlayerInteractEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        Watch w = WATCHED.get(player.getUUID());
+        if (w == null || w.used == player.level().getGameTime()) return;
+        w.used = player.level().getGameTime();
+        act(player, Config.USE.get());
+    }
+
+    @SubscribeEvent
+    static void onMine(PlayerInteractEvent.LeftClickBlock event) {
+        if (event.getEntity() instanceof ServerPlayer player && event.getAction() == PlayerInteractEvent.LeftClickBlock.Action.START) act(player, Config.MINE.get());
     }
 
     private static boolean canHide(ServerPlayer p) {
-        return p.isAlive() && !p.isSpectator() && p.onGround() && !p.isPassenger() && !p.isSleeping() && !p.isUsingItem() && !p.swinging && p.hurtTime == 0
+        return p.isAlive() && !p.isSpectator() && p.onGround() && !p.isPassenger() && !p.isSleeping() && p.hurtTime == 0
                 && SetArmorItem.wearsAll(p, ModItems.GHILLIE) && p.level().getGameRules().getBoolean(rule);
     }
 

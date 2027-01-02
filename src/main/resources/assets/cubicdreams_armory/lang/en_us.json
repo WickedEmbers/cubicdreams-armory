@@ -23,6 +23,15 @@
   "advancements.cubicdreams_armory.just_a_shrub.description": "Stand still in a full ghillie suit until the leaves close around you",
   "advancements.cubicdreams_armory.shield_quiver.title": "Special Delivery",
   "advancements.cubicdreams_armory.shield_quiver.description": "Catch an arrow with a Wooden Shield",
+  "cubicdreams_armory.configuration.title": "CubicDreams - Armory",
+  "cubicdreams_armory.configuration.section.cubicdreams_armory.common.toml": "Settings",
+  "cubicdreams_armory.configuration.section.cubicdreams_armory.common.toml.title": "CubicDreams - Armory",
+  "cubicdreams_armory.configuration.shrub": "Shrub disguise",
+  "cubicdreams_armory.configuration.delaySeconds": "Seconds until you're a shrub",
+  "cubicdreams_armory.configuration.attackRevealChance": "Attacking reveals you (%)",
+  "cubicdreams_armory.configuration.useRevealChance": "Using things reveals you (%)",
+  "cubicdreams_armory.configuration.mineRevealChance": "Mining reveals you (%)",
+  "cubicdreams_armory.configuration.mobsIgnoreShrubs": "Mobs don't notice a shrub",
   "gamerule.armoryShrubDisguise": "Ghillie suits turn players into shrubs",
-  "gamerule.armoryShrubDisguise.description": "Players who stand still for one second in a full ghillie suit look like a shrub to everyone."
+  "gamerule.armoryShrubDisguise.description": "Players who stand still for a moment in a full ghillie suit look like a shrub to everyone, and mobs don't notice them."
 }

@@ -2,8 +2,10 @@ package cubicdreams.armory;
 
 import cubicdreams.armory.gametest.TestPlayer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -13,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -40,26 +43,113 @@ public final class CharacterTests {
 
     private static void still(TestPlayer p, int ticks) { for (int i = 0; i < ticks; i++) ShrubDisguise.tick(p); }
 
-    /** D1: a shrub after one second, not before; and a player again after anything that would give you away. */
+    private static TestPlayer shrub(GameTestHelper h) {
+        TestPlayer p = dressed(h, GHILLIE);
+        still(p, Config.delayTicks() + 1);
+        check(h, ShrubDisguise.shrubOf(p) != null, "a shrub");
+        return p;
+    }
+
+    /** D1: a shrub after two seconds, not before; and a player again after anything that would give you away. */
     @GameTest(template = EMPTY)
     public static void shrubAfterTwoSeconds(GameTestHelper h) {
         TestPlayer p = dressed(h, GHILLIE);
-        still(p, ShrubDisguise.STILL_TICKS);
+        check(h, Config.delayTicks() == 40, "two seconds by default");
+        still(p, 40);
         check(h, ShrubDisguise.shrubOf(p) == null, "not yet a shrub");
         still(p, 1);
-        check(h, ShrubDisguise.shrubOf(p) != null, "a shrub after one second");
+        check(h, ShrubDisguise.shrubOf(p) != null, "a shrub after two seconds");
         p.setYRot(90); p.setXRot(30); still(p, 1);
         check(h, ShrubDisguise.shrubOf(p) != null, "looking around is fine");
-        List<Runnable> giveaways = List.of(() -> p.setPos(p.getX() + 0.05, p.getY(), p.getZ()), () -> p.swing(InteractionHand.MAIN_HAND),
+        List<Runnable> giveaways = List.of(() -> p.setPos(p.getX() + 0.05, p.getY(), p.getZ()), () -> p.attack(h.spawnWithNoFreeWill(EntityType.COW, new BlockPos(4, 1, 4))),
+                () -> shoot(h, p, 0),
                 () -> p.hurtTime = 5, () -> p.setOnGround(false), () -> p.setItemSlot(EquipmentSlot.FEET, ItemStack.EMPTY));
         for (int i = 0; i < giveaways.size(); i++) {
             giveaways.get(i).run(); still(p, 1);
             check(h, ShrubDisguise.shrubOf(p) == null, "giveaway " + i + " ends the disguise");
-            p.swinging = false; p.hurtTime = 0; p.setOnGround(true); p.setItemSlot(EquipmentSlot.FEET, new ItemStack(ModItems.GHILLIE_BOOTS.get()));
-            still(p, ShrubDisguise.STILL_TICKS + 1);
+            p.hurtTime = 0; p.setOnGround(true); p.setItemSlot(EquipmentSlot.FEET, new ItemStack(ModItems.GHILLIE_BOOTS.get()));
+            still(p, 30);
+            check(h, ShrubDisguise.shrubOf(p) == null, "not too early again after giveaway " + i);
+            still(p, 11);
             check(h, ShrubDisguise.shrubOf(p) != null, "a shrub again after giveaway " + i);
         }
         h.succeed();
+    }
+
+    private static void shoot(GameTestHelper h, TestPlayer p, double away) {
+        AbstractArrow arrow = EntityType.ARROW.create(h.getLevel());
+        arrow.setOwner(p);
+        arrow.setPos(p.getX() + away, p.getEyeY(), p.getZ());
+        h.getLevel().addFreshEntity(arrow);
+        arrow.discard();
+    }
+
+    /** D10 (1.4.0): harmless things don't end the disguise: a chest, eating, swinging, breaking a block, an arrow that something else shoots for you. */
+    @GameTest(template = EMPTY)
+    public static void harmlessThingsKeepTheShrub(GameTestHelper h) {
+        TestPlayer p = shrub(h);
+        BlockPos chest = new BlockPos(3, 1, 3);
+        h.setBlock(chest, Blocks.CHEST);
+        var hit = new BlockHitResult(h.absoluteVec(Vec3.atCenterOf(chest)), Direction.UP, h.absolutePos(chest), false);
+        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.GOLDEN_APPLE));
+        List<Runnable> harmless = List.of(() -> p.gameMode.useItemOn(p, h.getLevel(), ItemStack.EMPTY, InteractionHand.MAIN_HAND, hit),
+                () -> p.gameMode.useItem(p, h.getLevel(), p.getMainHandItem(), InteractionHand.MAIN_HAND), () -> p.swing(InteractionHand.MAIN_HAND),
+                () -> p.gameMode.handleBlockBreakAction(h.absolutePos(chest), ServerboundPlayerActionPacket.Action.START_DESTROY_BLOCK, Direction.UP, 300, 0),
+                () -> shoot(h, p, 5));
+        for (int i = 0; i < harmless.size(); i++) {
+            harmless.get(i).run(); still(p, 2);
+            check(h, ShrubDisguise.shrubOf(p) != null, "still a shrub after " + i);
+        }
+        check(h, p.isUsingItem(), "really eating");
+        h.succeed();
+    }
+
+    /** D11 (1.4.0): no mob notices a shrub, even right beside it; one that was after you loses track; but one that you hurt still comes. */
+    @GameTest(template = EMPTY)
+    public static void mobsIgnoreShrubs(GameTestHelper h) {
+        TestPlayer p = dressed(h, GHILLIE);
+        var chaser = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 1, 4));
+        var hurt = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 4));
+        var wither = h.spawnWithNoFreeWill(EntityType.WITHER, new BlockPos(4, 1, 4));
+        chaser.setTarget(p); hurt.setTarget(p); wither.setTarget(p);
+        hurt.hurt(h.getLevel().damageSources().playerAttack(p), 1);
+        check(h, chaser.getTarget() == p, "after the player at first");
+        still(p, Config.delayTicks() + 1);
+        check(h, ShrubDisguise.shrubOf(p) != null, "a shrub");
+        check(h, chaser.getTarget() == null, "lost track");
+        check(h, hurt.getTarget() == p, "the hurt one knows");
+        check(h, wither.getTarget() == p, "a boss isn't fooled");
+        chaser.setTarget(p);
+        check(h, chaser.getTarget() == null, "can't pick a shrub");
+        check(h, chaser.getType() != wither.getType() && p.getVisibilityPercent(chaser) == 0 && p.getVisibilityPercent(wither) > 0.09, "invisible to one, not to the boss");
+        check(h, EntityType.WARDEN.is(ShrubAndMobs.NEVER_FOOLED) && EntityType.ENDER_DRAGON.is(ShrubAndMobs.NEVER_FOOLED), "warden and dragon");
+        p.setPos(p.getX() + 0.5, p.getY(), p.getZ()); still(p, 1);
+        chaser.setTarget(p);
+        check(h, chaser.getTarget() == p, "a player again");
+        wither.discard();
+        h.succeed();
+    }
+
+    /** D12 (1.4.0): with its own mind: a zombie one block beside a shrub leaves it alone for five seconds, and attacks once the player moves. */
+    @GameTest(template = EMPTY, batch = "zombie", timeoutTicks = 400)
+    public static void zombieBesideAShrub(GameTestHelper h) {
+        TestPlayer p = shrub(h);
+        h.getLevel().players().add(p);
+        fence(h, new BlockPos(2, 1, 3)); fence(h, new BlockPos(2, 1, 2));
+        for (int y = 1; y <= 2; y++) for (int z = 2; z <= 3; z++) h.setBlock(new BlockPos(2, y, z), Blocks.AIR);   // one small room for both
+        var zombie = h.spawn(EntityType.ZOMBIE, new BlockPos(2, 1, 3));
+        zombie.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
+        for (int t = 1; t <= 100; t++) h.runAtTickTime(t, () -> {
+            ShrubDisguise.tick(p);
+            check(h, zombie.getTarget() == null, "the zombie noticed the shrub");
+        });
+        h.runAtTickTime(101, () -> p.setItemSlot(EquipmentSlot.FEET, ItemStack.EMPTY));
+        h.runAtTickTime(102, () -> ShrubDisguise.tick(p));
+        h.runAtTickTime(200, () -> {
+            check(h, zombie.getTarget() == p, "the zombie sees the player");
+            h.getLevel().players().remove(p);
+            h.succeed();
+        });
     }
 
     /** D2: three pieces are not enough. */

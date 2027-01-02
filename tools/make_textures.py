@@ -381,6 +381,17 @@ def ghillie_layers():
     paint(l2, 0, 16, 4, 12, 4, rows=(0, 9), **k)
     return l1, l2
 
+def shrub_eyes():
+    """12x4: the two eyes that look out of a shrub."""
+    img = Image.new("RGBA", (12, 4), (0, 0, 0, 0))
+    for x0 in (0, 8):
+        for y in range(4):
+            for x in range(4): img.putpixel((x0 + x, y), (250, 242, 220, 255))
+        for y in (1, 2):
+            for x in (1, 2): img.putpixel((x0 + x, y), (46, 34, 40, 255))
+        img.putpixel((x0 + 1, 1), (255, 255, 255, 255))
+    return img
+
 def leafy_edge():
     """256x144, grey (the game gives it the colour of the shrub): leaves that hang into the screen from all sides, most in the corners."""
     W, H, cell = 256, 144, 4
@@ -406,8 +417,8 @@ if __name__ == "__main__":
     l1, l2 = armor_layers()
     l1.save(f"{root}/models/armor/wood_layer_1.png"); l2.save(f"{root}/models/armor/wood_layer_2.png")
     shield_texture().save(f"{root}/item/wooden_shield_model.png")
-    os.makedirs(f"{root}/gui", exist_ok=True)
-    leafy_edge().save(f"{root}/gui/leafy_edge.png")
+    os.makedirs(f"{root}/entity", exist_ok=True); os.makedirs(f"{root}/gui", exist_ok=True)
+    shrub_eyes().save(f"{root}/entity/shrub_eyes.png"); leafy_edge().save(f"{root}/gui/leafy_edge.png")
     for icons, pat, out, layers, mat in ((BONE_ICONS, bone, BONE_OUT, bone_layers, "bone"), (GHILLIE_ICONS, leaf, LEAF_OUT, ghillie_layers, "ghillie")):
         for name, g in icons.items(): icon(g, pat, out).save(f"{root}/item/{name}.png")
         l1, l2 = layers()

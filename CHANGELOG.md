@@ -1,5 +1,11 @@
 # CubicDreams - Armory: changelog
 
+- **1.4.0 (2027-01-02):** what the playtesters said.
+  - Opening chests, crafting, eating, placing and breaking blocks no longer reveal you. Moving, getting hurt, attacking and shooting do.
+  - You become a shrub after two seconds instead of one, so you don't pop in and out as often.
+  - **New:** mobs don't notice a shrub at all, even right beside it, and those that were after you lose track. Bosses and wardens aren't fooled, and a mob you've hit knows where you are for half a minute.
+  - The blinking eyes are back.
+  - **New:** a settings file for the delay, for how likely attacks, using things and breaking blocks are to reveal you, and for whether mobs are fooled. You can also change it in the game, in the list of mods.
 - **1.3.0 (2026-12-31):** off the map.
   - While you're a shrub, you're not on other players' maps in JourneyMap and FTB Chunks, nearby or far away. Your own map still shows you. Both mods stay optional.
   - The readme has a word on balance.
